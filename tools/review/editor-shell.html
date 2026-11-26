@@ -1,0 +1,308 @@
+<title>Untermoos Website</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work tool laid over the client's own site
+   IDEA an editor's pencil on the printed page: the site stays as it is, a slim toolbar floats on it
+   PICTURE the live website itself, full screen
+   COLOUR the site's door red #8c1d2b, lime-wash white, ink #2a1f22, amber marks for changed text
+   TYPE system sans for the tool, the site keeps Fraunces + Albert Sans
+   LAYOUT site fills the screen; toolbar pill bottom centre, change list slides up above it */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f6,#1c1517);--ink:light-dark(#2a1f22,#f6ece9);--panel:light-dark(#ffffff,#2a2023);--line:light-dark(rgb(42 31 34/.16),rgb(255 255 255/.16));--muted:light-dark(#645257,#c9b6b1);--red:#8c1d2b;--red-2:#6e1622;--amber:#e8a400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#fbf8f6;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#site{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fbf8f6}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;max-width:calc(100% - 24px);padding:6px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 24px rgb(24 16 18/.22)}
+#bar button{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#bar button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#bar button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#bar button.primary{background:var(--red);border-color:var(--red);color:#fdf7f4}
+#bar button.primary:hover{background:var(--red-2)}
+#bar button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#bar button:disabled{opacity:.45;cursor:default}
+#status{padding:0 10px;color:var(--muted);font-size:13px;white-space:nowrap}
+#status.warn{color:#b26b00;font-weight:600}
+#status.err{color:#c0262d;font-weight:600}
+.count{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--amber);color:#2a1f22;font-size:12px;line-height:1.6;text-align:center}
+#list{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:11;width:min(640px,calc(100% - 24px));max-height:min(60vh,560px);overflow:auto;border-radius:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 36px rgb(24 16 18/.28)}
+#list header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+#list h2{margin:0;font-size:17px}
+#list .close{font:inherit;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:22px;line-height:1;padding:4px 8px}
+#list .empty{padding:18px 16px;color:var(--muted)}
+#list .pg{padding:10px 16px 4px;font-size:13px;font-weight:700;color:var(--red)}
+#list .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 16px;border-top:1px solid var(--line)}
+#list .was{color:var(--muted);text-decoration:line-through;overflow-wrap:anywhere;font-size:13px}
+#list .now{overflow-wrap:anywhere}
+#list .meta{color:var(--muted);font-size:12px}
+#list .acts{display:flex;flex-direction:column;gap:6px;align-items:end}
+#list .acts button{font:inherit;font-size:13px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#list .acts button.danger{color:#c0262d;border-color:#c0262d}
+@media(max-width:600px){#bar{border-radius:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}#bar button{padding:0 12px}#status{flex-basis:100%;text-align:center}}
+</style>
+
+<iframe id="site" title="Untermoos Website" src="start.html"></iframe>
+
+<section id="list" hidden aria-label="Gespeicherte Änderungen">
+  <header><h2>Gespeicherte Änderungen</h2><button class="close" id="listClose" aria-label="Schließen">×</button></header>
+  <div id="listBody"></div>
+</section>
+
+<div id="bar" role="toolbar" aria-label="Seite bearbeiten">
+  <button id="btnEdit" hidden>Bearbeiten</button>
+  <button id="btnSave" class="primary" hidden disabled>Speichern</button>
+  <button id="btnDiscard" hidden>Verwerfen</button>
+  <button id="btnList">Änderungen<span class="count" id="cnt">0</span></button>
+  <span id="status">Verbinde …</span>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const frame = $('site'), bar = $('bar'), statusEl = $('status');
+const EDIT_SEL = 'h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,blockquote,td,th,caption,summary,label,legend,a,button';
+const PAGES = ['start','haus','bilder','region','anlaesse','preise','impressum','datenschutz','en','en-house','en-photos','en-region','en-occasions','en-rates','en-imprint','en-privacy'];
+const DRAFT_KEY = 'untermoos-edit-draft';
+
+let db = null, user = null, uid = null, canWrite = false;
+let editing = false;
+let saved = new Map();     // docId -> stored change
+let pending = new Map();   // docId -> unsaved change
+let cur = null;            // {page, title, doc, els, origHtml, origText, idByEl}
+
+const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+const docIdFor = (page, idx) => page.replace(/[^A-Za-z0-9_.-]/g, '_') + '~' + idx;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function clean(html) {
+  const t = document.createElement('template');
+  t.innerHTML = String(html || '');
+  t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,input,textarea,select,base').forEach((n) => n.remove());
+  t.content.querySelectorAll('*').forEach((n) => {
+    for (const a of [...n.attributes]) {
+      if (/^on/i.test(a.name) || /^\s*(javascript|data|vbscript):/i.test(a.value) || a.name === 'contenteditable') n.removeAttribute(a.name);
+    }
+  });
+  return t.innerHTML;
+}
+
+function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ''; }
+
+function loadDraft() {
+  try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); for (const c of d) pending.set(c.id, c); } catch (e) {}
+}
+function storeDraft() {
+  try { pending.size ? localStorage.setItem(DRAFT_KEY, JSON.stringify([...pending.values()])) : localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
+function pageOf(win) {
+  try { const m = win.location.pathname.match(/([^/]+)\.html$/); return m ? decodeURIComponent(m[1]) : null; } catch (e) { return null; }
+}
+
+// Find the element a stored change belongs to: same position and same original text, else first element with that original text.
+function resolve(change) {
+  if (!cur || change.page !== cur.page) return -1;
+  const want = norm(change.origText);
+  if (cur.origText[change.idx] === want) return change.idx;
+  return cur.origText.indexOf(want);
+}
+
+function applyAll() {
+  if (!cur) return;
+  const desired = new Map();
+  for (const c of saved.values()) { const i = resolve(c); if (i >= 0) desired.set(i, {html: clean(c.html), changed: true}); }
+  for (const c of pending.values()) { const i = resolve(c); if (i >= 0) desired.set(i, {html: c.reset ? cur.origHtml[i] : clean(c.html), changed: !c.reset}); }
+  const active = cur.doc.activeElement;
+  cur.els.forEach((el, i) => {
+    const d = desired.get(i);
+    const html = d ? d.html : cur.origHtml[i];
+    if (el !== active && el.innerHTML !== html) el.innerHTML = html;
+    if (d && d.changed) el.setAttribute('data-um-changed', ''); else el.removeAttribute('data-um-changed');
+  });
+}
+
+function setEditable(on) {
+  if (!cur) return;
+  for (const el of cur.els) {
+    if (on) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-um-ed', ''); el.spellcheck = true; }
+    else { el.removeAttribute('contenteditable'); el.removeAttribute('data-um-ed'); }
+  }
+}
+
+function onFrameLoad() {
+  let doc;
+  try { doc = frame.contentDocument; } catch (e) { doc = null; }
+  const page = doc && pageOf(frame.contentWindow);
+  if (!doc || !page) { cur = null; return; }
+  try { if (PAGES.includes(page)) history.replaceState(null, '', page === 'start' ? location.pathname + location.search : '#' + page); } catch (e) {}
+
+  const els = [...doc.body.querySelectorAll(EDIT_SEL)].filter((el) =>
+    !el.parentElement.closest(EDIT_SEL) && !el.closest('script,style,svg,template,noscript') && norm(el.textContent) !== '');
+  cur = {page, title: doc.title.replace(/\s*\|\s*Untermoos\s*$/, ''), doc, els,
+    origHtml: els.map((el) => el.innerHTML), origText: els.map((el) => norm(el.textContent)), idByEl: new Map(els.map((el, i) => [el, i]))};
+
+  const st = doc.createElement('style');
+  st.textContent = '[data-um-ed]{outline:1px dashed rgb(140 29 43/.45);outline-offset:2px;cursor:text}' +
+    '[data-um-ed]:hover{outline:2px solid rgb(140 29 43/.7)}' +
+    '[data-um-ed]:focus{outline:2px solid #8c1d2b;background:rgb(255 236 179/.45)}' +
+    '[data-um-changed]{box-shadow:inset 0 -3px 0 rgb(232 164 0/.75)}' +
+    'html.um-editing{padding-bottom:90px}';
+  doc.head.appendChild(st);
+
+  doc.addEventListener('input', onInput, true);
+  doc.addEventListener('click', (e) => {
+    if (!editing) return;
+    if (e.target.closest && e.target.closest('a,button,summary,label,[role=button],[data-gallery],[data-lightbox]')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  doc.addEventListener('submit', (e) => { if (editing) e.preventDefault(); }, true);
+  doc.addEventListener('paste', (e) => {
+    if (!editing || !e.target.closest || !e.target.closest('[data-um-ed]')) return;
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    doc.execCommand('insertText', false, text.replace(/\s*\n\s*/g, ' '));
+  }, true);
+  doc.addEventListener('keydown', (e) => {
+    if (!editing || e.key !== 'Enter' || !e.target.closest || !e.target.closest('[data-um-ed]')) return;
+    e.preventDefault();
+    if (e.shiftKey) doc.execCommand('insertLineBreak');
+  }, true);
+  doc.addEventListener('drop', (e) => { if (editing) e.preventDefault(); }, true);
+
+  doc.documentElement.classList.toggle('um-editing', editing);
+  applyAll();
+  setEditable(editing);
+}
+
+function onInput(e) {
+  const el = e.target.closest && e.target.closest('[data-um-ed]');
+  if (!el || !cur) return;
+  const i = cur.idByEl.get(el);
+  if (i === undefined) return;
+  const id = docIdFor(cur.page, i);
+  const html = el.innerHTML;
+  const savedC = [...saved.values()].find((c) => resolve(c) === i);
+  const base = savedC ? clean(savedC.html) : cur.origHtml[i];
+  const sid = savedC ? savedC.id : id;
+  if (html === base) pending.delete(sid);
+  else if (html === cur.origHtml[i]) pending.set(sid, {id: sid, page: cur.page, idx: i, origText: cur.origText[i], reset: true});
+  else pending.set(sid, {id: sid, page: cur.page, pageTitle: cur.title, idx: i, tag: el.tagName.toLowerCase(), origText: cur.origText[i], html, text: norm(el.textContent)});
+  el.toggleAttribute('data-um-changed', html !== cur.origHtml[i]);
+  storeDraft();
+  renderBar();
+}
+
+function renderBar() {
+  const n = pending.size;
+  $('btnEdit').hidden = !canWrite;
+  $('btnEdit').textContent = editing ? 'Fertig' : 'Bearbeiten';
+  $('btnEdit').classList.toggle('on', editing);
+  $('btnSave').hidden = !canWrite || (!editing && !n);
+  $('btnSave').disabled = !n;
+  $('btnSave').textContent = n ? `Speichern (${n})` : 'Speichern';
+  $('btnDiscard').hidden = !n;
+  $('cnt').textContent = saved.size;
+  if (n) setStatus(n === 1 ? '1 Änderung nicht gespeichert' : `${n} Änderungen nicht gespeichert`, 'warn');
+  else if (editing && !statusEl.dataset.keep) setStatus('Text anklicken und tippen · Links sind gesperrt');
+  else if (!statusEl.dataset.keep) setStatus(canWrite ? 'Alles gespeichert' : (db ? 'Nur Ansicht' : 'Vorschau'));
+}
+
+async function renderList() {
+  const body = $('listBody');
+  const items = [...saved.values()].sort((a, b) => (a.page + String(a.idx).padStart(5, '0')).localeCompare(b.page + String(b.idx).padStart(5, '0')));
+  if (!items.length) { body.innerHTML = '<p class="empty">Noch keine gespeicherten Änderungen. Mit „Bearbeiten“ Texte direkt auf der Seite ändern und dann „Speichern“ drücken.</p>'; return; }
+  let names = {};
+  try { const ids = [...new Set(items.map((c) => c.by).filter(Boolean))]; if (user && ids.length) names = await user.profiles(ids); } catch (e) {}
+  let html = '', last = '';
+  for (const c of items) {
+    if (c.page !== last) { html += `<div class="pg">${esc(c.pageTitle || c.page)}</div>`; last = c.page; }
+    const who = (names[c.by] && names[c.by].name) || '';
+    const when = c.updatedAt ? new Date(c.updatedAt).toLocaleString('de-AT', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) : '';
+    html += `<div class="row"><div><div class="was">${esc(c.origText)}</div><div class="now">${esc(c.text)}</div><div class="meta">${esc([when, who].filter(Boolean).join(' · '))}</div></div>` +
+      `<div class="acts"><button data-go="${esc(c.page)}">Ansehen</button>${canWrite ? `<button data-reset="${esc(c.id)}">Zurücksetzen</button>` : ''}</div></div>`;
+  }
+  body.innerHTML = html;
+}
+
+$('listBody').addEventListener('click', async (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) { const p = go.dataset.go; if (PAGES.includes(p)) frame.src = p + '.html'; $('list').hidden = true; return; }
+  const rs = e.target.closest('[data-reset]');
+  if (!rs || !db) return;
+  if (rs.dataset.armed !== '1') { rs.dataset.armed = '1'; rs.textContent = 'Wirklich?'; rs.classList.add('danger'); return; }
+  rs.disabled = true;
+  try { await db.collection('edits').doc(rs.dataset.reset).delete(); } catch (err) { setStatus('Zurücksetzen fehlgeschlagen', 'err'); }
+});
+
+$('btnList').addEventListener('click', () => { const l = $('list'); l.hidden = !l.hidden; if (!l.hidden) renderList(); });
+$('listClose').addEventListener('click', () => { $('list').hidden = true; });
+
+$('btnEdit').addEventListener('click', () => {
+  editing = !editing;
+  if (cur) { cur.doc.documentElement.classList.toggle('um-editing', editing); setEditable(editing); }
+  renderBar();
+});
+
+$('btnDiscard').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Wirklich verwerfen?'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Verwerfen'; }, 4000); return; }
+  b.dataset.armed = ''; b.textContent = 'Verwerfen';
+  pending.clear(); storeDraft();
+  if (cur && cur.doc.activeElement) cur.doc.activeElement.blur();
+  applyAll(); renderBar();
+});
+
+$('btnSave').addEventListener('click', async () => {
+  if (!db || !pending.size) return;
+  const btn = $('btnSave');
+  btn.disabled = true;
+  setStatus('Speichere …');
+  const col = db.collection('edits');
+  let failed = 0;
+  for (const c of [...pending.values()]) {
+    try {
+      if (c.reset) await col.doc(c.id).delete();
+      else await col.doc(c.id).set({page: c.page, pageTitle: c.pageTitle || c.page, idx: c.idx, tag: c.tag || '', origText: c.origText, html: clean(c.html), text: c.text, updatedAt: Date.now(), by: uid || ''});
+      pending.delete(c.id);
+    } catch (err) {
+      failed++;
+      if (err && (err.code === 'invalid_argument' || err.code === 'not_granted')) { canWrite = false; }
+    }
+  }
+  storeDraft();
+  if (failed) { setStatus(`${failed} Änderung(en) nicht gespeichert – bitte erneut versuchen`, 'err'); statusEl.dataset.keep = '1'; }
+  else { setStatus('Gespeichert · ' + new Date().toLocaleTimeString('de-AT', {hour: '2-digit', minute: '2-digit'})); statusEl.dataset.keep = '1'; }
+  setTimeout(() => { delete statusEl.dataset.keep; }, 6000);
+  renderBar();
+});
+
+window.addEventListener('beforeunload', (e) => { if (pending.size) { e.preventDefault(); e.returnValue = ''; } });
+
+frame.addEventListener('load', onFrameLoad);
+const start = location.hash.slice(1);
+if (PAGES.includes(start) && start !== 'start') frame.src = start + '.html';
+
+loadDraft();
+renderBar();
+
+(async () => {
+  try {
+    [db, user] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null]);
+  } catch (e) { db = null; }
+  if (!db) { setStatus('Bearbeiten hier nicht verfügbar'); renderBar(); return; }
+  try { uid = user ? await user.id() : null; } catch (e) {}
+  let w = null;
+  try { w = user ? await user.can('data.write') : null; } catch (e) {}
+  canWrite = w !== false;
+  const timer = setTimeout(() => setStatus('Änderungen werden geladen …'), 1500);
+  db.collection('edits').onSnapshot((snap) => {
+    clearTimeout(timer);
+    saved = new Map();
+    const docs = snap.docs || [];
+    for (const d of docs) { const v = typeof d.data === 'function' ? d.data() : d.data; if (v && v.page) saved.set(d.id, {...v, id: d.id}); }
+    applyAll(); renderBar();
+    if (!$('list').hidden) renderList();
+  }, (err) => { clearTimeout(timer); setStatus('Verbindung unterbrochen – Seite neu laden', 'err'); });
+  renderBar();
+})();
+}
+</script>
