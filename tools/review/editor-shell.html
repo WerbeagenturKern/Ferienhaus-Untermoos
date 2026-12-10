@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Untermoos Website</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -51,6 +52,7 @@ body{background:#fbf8f6;color:var(--ink);font:15px/1.45 system-ui,-apple-system,
 <div id="bar" role="toolbar" aria-label="Seite bearbeiten">
   <button id="btnEdit" hidden>Bearbeiten</button>
   <button id="btnSave" class="primary" hidden disabled>Speichern</button>
+  <button id="btnExport" hidden>Als Datei sichern</button>
   <button id="btnDiscard" hidden>Verwerfen</button>
   <button id="btnList">Änderungen<span class="count" id="cnt">0</span></button>
   <span id="status">Verbinde …</span>
@@ -64,7 +66,7 @@ const EDIT_SEL = 'h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,blockquote,td,th,capti
 const PAGES = ['start','haus','bilder','region','anlaesse','preise','impressum','datenschutz','en','en-house','en-photos','en-region','en-occasions','en-rates','en-imprint','en-privacy'];
 const DRAFT_KEY = 'untermoos-edit-draft';
 
-let db = null, user = null, uid = null, canWrite = false;
+let db = null, user = null, dl = null, uid = null, canWrite = false, denied = false;
 let editing = false;
 let saved = new Map();     // docId -> stored change
 let pending = new Map();   // docId -> unsaved change
@@ -193,15 +195,17 @@ function onInput(e) {
 
 function renderBar() {
   const n = pending.size;
-  $('btnEdit').hidden = !canWrite;
+  $('btnEdit').hidden = !(canWrite || dl);
   $('btnEdit').textContent = editing ? 'Fertig' : 'Bearbeiten';
   $('btnEdit').classList.toggle('on', editing);
   $('btnSave').hidden = !canWrite || (!editing && !n);
   $('btnSave').disabled = !n;
   $('btnSave').textContent = n ? `Speichern (${n})` : 'Speichern';
   $('btnDiscard').hidden = !n;
+  $('btnExport').hidden = !n || !dl;
   $('cnt').textContent = saved.size;
-  if (n) setStatus(n === 1 ? '1 Änderung nicht gespeichert' : `${n} Änderungen nicht gespeichert`, 'warn');
+  if (n && !canWrite && !statusEl.dataset.keep) setStatus(`${n} Änderungen nur in diesem Browser · ${denied ? 'Speichern nicht erlaubt: bitte um Bearbeiter-Zugriff bitten oder' : 'bitte'} „Als Datei sichern“`, 'err');
+  else if (n && !statusEl.dataset.keep) setStatus(n === 1 ? '1 Änderung nicht gespeichert' : `${n} Änderungen nicht gespeichert`, 'warn');
   else if (editing && !statusEl.dataset.keep) setStatus('Text anklicken und tippen · Links sind gesperrt');
   else if (!statusEl.dataset.keep) setStatus(canWrite ? 'Alles gespeichert' : (db ? 'Nur Ansicht' : 'Vorschau'));
 }
@@ -265,14 +269,29 @@ $('btnSave').addEventListener('click', async () => {
       pending.delete(c.id);
     } catch (err) {
       failed++;
-      if (err && (err.code === 'invalid_argument' || err.code === 'not_granted')) { canWrite = false; }
+      if (err && (err.code === 'invalid_argument' || err.code === 'not_granted')) { canWrite = false; denied = true; break; }
     }
   }
   storeDraft();
-  if (failed) { setStatus(`${failed} Änderung(en) nicht gespeichert – bitte erneut versuchen`, 'err'); statusEl.dataset.keep = '1'; }
+  if (denied) { setStatus('Keine Speicherrechte · Änderungen bleiben in diesem Browser · bitte „Als Datei sichern“', 'err'); statusEl.dataset.keep = '1'; }
+  else if (failed) { setStatus(`${failed} Änderung(en) nicht gespeichert – bitte erneut versuchen`, 'err'); statusEl.dataset.keep = '1'; }
   else { setStatus('Gespeichert · ' + new Date().toLocaleTimeString('de-AT', {hour: '2-digit', minute: '2-digit'})); statusEl.dataset.keep = '1'; }
   setTimeout(() => { delete statusEl.dataset.keep; }, 6000);
   renderBar();
+});
+
+$('btnExport').addEventListener('click', async () => {
+  if (!dl || !pending.size) return;
+  const d = new Date();
+  const stamp = d.toISOString().slice(0, 16).replace(/[T:]/g, '-');
+  const body = JSON.stringify({site: 'Untermoos', exportedAt: d.toISOString(), changes: [...pending.values()]}, null, 2);
+  try {
+    await dl.save({filename: `untermoos-aenderungen-${stamp}.json`, data: body});
+    setStatus('Datei gesichert · bitte an Ihre Agentur schicken'); statusEl.dataset.keep = '1';
+    setTimeout(() => { delete statusEl.dataset.keep; renderBar(); }, 8000);
+  } catch (err) {
+    setStatus('Datei nicht gesichert' + (err && err.code === 'declined' ? ' (abgebrochen)' : ''), 'err');
+  }
 });
 
 window.addEventListener('beforeunload', (e) => { if (pending.size) { e.preventDefault(); e.returnValue = ''; } });
@@ -286,8 +305,9 @@ renderBar();
 
 (async () => {
   try {
-    [db, user] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null]);
+    [db, user, dl] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null, window.claude?.use?.('downloads') ?? null]);
   } catch (e) { db = null; }
+  renderBar();
   if (!db) { setStatus('Bearbeiten hier nicht verfügbar'); renderBar(); return; }
   try { uid = user ? await user.id() : null; } catch (e) {}
   let w = null;
@@ -306,3 +326,5 @@ renderBar();
 })();
 }
 </script>
+
+</body></html>
