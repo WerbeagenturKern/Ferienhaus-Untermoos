@@ -1,5 +1,5 @@
 /**
- * Guest reviews on the home page (DE/EN).
+ * Guest reviews on the home page (DE/EN). Real reviews from Belvilla since 18 Dec 2026.
  *
  * `sample: true` marks placeholder texts for the design preview. They show a visible "Beispiel" / "Sample" tag
  * and are left out of every hosted build (Cloudflare Pages and other CI builds set CF_PAGES or CI), so they can
@@ -17,20 +17,30 @@ export interface Review {
 /** Samples only in local builds (the preview); SHOW_SAMPLE_REVIEWS=1 forces them on. */
 export const SHOW_SAMPLES = process.env.SHOW_SAMPLE_REVIEWS === '1' || !(process.env.CI || process.env.CF_PAGES);
 
+/** Overall score on Belvilla (hosts' dashboard, 18 Dec 2026). */
+export const RATING = { score: 4.5, count: 37, source: 'Belvilla' };
+
+/** Real guest reviews from Belvilla (hosts' dashboard, 18 Dec 2026), names shortened to an initial.
+ *  The texts by Herr B. and Herr D. are Belvilla's German translations of the originals. */
 export const REVIEWS: Review[] = [
   {
-    stars: 5, sample: true,
-    de: { text: 'Drei Generationen unter einem Dach – und abends saßen alle zusammen in der Stube. Die Kinder wollten gar nicht mehr aus dem Garten.', who: 'Familie aus München · Sommer' },
-    en: { text: 'Three generations under one roof – and in the evening we all sat together in the Stube. The children never wanted to leave the garden.', who: 'Family from Munich · Summer' },
+    stars: 5,
+    de: { text: 'Wir hatten einen wunderschönen Urlaub in diesem urigen Bauernhaus. Es hat uns an nichts gefehlt. Unsere Gastgeber sind total liebe und nette Menschen. Wir hatten fantastisches Wetter und die Gegend lädt zu täglichen Ausflügen ein. Einfach traumhaft, gern wieder.', who: 'Herr R. · Mai 2026' },
+    en: { text: 'We had a wonderful holiday in this rustic farmhouse. We lacked nothing. Our hosts are truly kind and lovely people. We had fantastic weather and the area invites you out on trips every day. Simply a dream – we’d love to come back.', who: 'Mr R. · May 2026 · translated from German' },
   },
   {
-    stars: 5, sample: true,
-    de: { text: 'Tagsüber auf der Piste, abends am Kachelofen. Das Haus hat Seele, und die Gastgeber waren herzlich und immer erreichbar.', who: 'Freundesgruppe aus Utrecht · Skiwoche' },
-    en: { text: 'Skiing all day, the tiled stove at night. The house has real soul, and the hosts were warm and always there for us.', who: 'Friends from Utrecht · Ski week' },
+    stars: 5,
+    de: { text: 'Das Haus ist sehr authentisch, wunderschön gelegen und komplett ausgestattet. Wanderer und Radfahrer werden die herrliche Natur und die Ruhe sicherlich genießen. Die Gastgeberin ist überaus nett und hilfsbereit.', who: 'Herr B. · April 2026' },
+    en: { text: 'The house is very authentic, beautifully located and fully equipped. Hikers and cyclists will certainly enjoy the glorious nature and the peace. The hostess is extremely kind and helpful.', who: 'Mr B. · April 2026 · translated' },
   },
   {
-    stars: 5, sample: true,
-    de: { text: 'Unser Team-Offsite im Herbst: der große Tisch zum Arbeiten, die Stube für die Abende. Alles war vorbereitet, wir mussten uns um nichts kümmern.', who: 'Team aus Innsbruck · Herbst' },
-    en: { text: 'Our team offsite in autumn: the big table for work, the Stube for the evenings. Everything was ready – we didn’t have to worry about a thing.', who: 'Team from Innsbruck · Autumn' },
+    stars: 5,
+    de: { text: 'Wir waren begeistert! Dieses alte Haus hat eine unglaubliche Atmosphäre, überall gibt es viele interessante Details zu entdecken, auch die Kinder waren total begeistert! Die Hausherrin war sehr freundlich. Wir können es absolut empfehlen!', who: 'Herr D. · Februar 2026' },
+    en: { text: 'We were thrilled! This old house has an incredible atmosphere, with interesting details to discover everywhere, and the children loved it too! The lady of the house was very friendly. We can absolutely recommend it!', who: 'Mr D. · February 2026 · translated' },
+  },
+  {
+    stars: 5,
+    de: { text: 'Sehr freundliche und hilfsbereite Gastgeber. Super schönes altes Bauernhaus mit allem ausgestattet, was man so braucht!', who: 'Familie T. · Jänner 2025' },
+    en: { text: 'Very friendly and helpful hosts. A super lovely old farmhouse with everything you need!', who: 'The T. family · January 2025 · translated from German' },
   },
 ];

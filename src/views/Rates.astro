@@ -18,7 +18,7 @@ const de = lang === 'de';
 const eur = (n: number) => fmtEUR(n, lang);
 const eur2 = (n: number) => new Intl.NumberFormat(de ? 'de-AT' : 'en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(n);
 const pp = (n: number) => eur(Math.round(n / 10));
-const order = ['low', 'shoulder', 'summer', 'winter', 'peak', 'festive'] as const;
+const order = ['low', 'shoulder', 'summer', 'winter', 'peak'] as const;
 const host = PROPERTY.host;
 
 const C = de ? {
@@ -40,7 +40,8 @@ const C = de ? {
     'Das ganze Haus mit 300 m², Garten und Parkplätzen',
     'Endreinigung',
     'Bettwäsche und Handtücher',
-    'Strom, Heizung und Brennholz',
+    'Seife, Spültabs und WC-Papier',
+    'Strom, Heizung, Brennholz und Pellets',
     'WLAN im ganzen Haus',
     'Alpbachtal Card für alle Gäste: im Sommer vier Bergbahnen, ganzjährig Regio- und Skibusse',
     'Persönliche Gastgeber, während Ihres Aufenthalts erreichbar',
@@ -50,8 +51,7 @@ const C = de ? {
     [`Ortstaxe`, `${eur2(RULES.touristTax)} pro Person ab 15 Jahren und Nacht`],
     [`Hund`, `${eur(RULES.dogPerNight)} pro Hund und Nacht, maximal zwei`],
     [`Zwei Nächte`, `nur in der Nebensaison, + ${eur(RULES.shortStay.surcharge)} pro Aufenthalt`],
-    [`E-Auto laden`, `nach Verbrauch`],
-    [`Services`, `Private Chef, Einkaufsservice, Skipässe, Transfer – nach Absprache`],
+    [`E-Auto laden`, `nächste E-Ladestation im Ortszentrum Breitenbach`],
   ],
   advEyebrow: 'Ihre Vorteile', advTitle: 'Früh buchen, länger bleiben.',
   adv: [
@@ -71,8 +71,8 @@ const C = de ? {
   terms: [
     ['Mindestaufenthalt', `Je nach Saison ${SEASONS.low.minNights} bis ${SEASONS.peak.minNights} Nächte, in der Nebensaison auf Anfrage auch zwei.`],
     ['An- und Abreise', 'Anreise ab 16 Uhr, früher gerne nach Absprache. Abreise bis 10 Uhr.'],
-    ['Zahlung', 'Anzahlung 30 % bei Buchung, Restzahlung 30 Tage vor Anreise, jeweils per Banküberweisung.'],
-    ['Stornierung', 'Bis 60 Tage vor Anreise kostenlos, von 59 bis 30 Tagen 50 %, danach 100 % des Mietpreises. Wir empfehlen eine Reiserücktrittsversicherung.'],
+    ['Zahlung', 'Anzahlung 30 % des Gesamtpreises nach Rechnung bei Buchung, Restzahlung 30 Tage vor Anreise, jeweils per Banküberweisung.'],
+    ['Stornierung', 'Bis 31 Tage vor Anreise kostenlos. Ab 30 Tagen vor Anreise 30 %, ab 7 Tagen 70 %, am Anreisetag ab 18 Uhr und bei Nichtanreise 90 % des Gesamtpreises. Wir empfehlen eine Reiserücktrittsversicherung.'],
     ['Hunde', `Bis zu zwei Hunde, ${eur(RULES.dogPerNight)} pro Hund und Nacht. Am Haus gibt es einen eingezäunten Bereich.`],
     ['Ortstaxe & Meldung', `${eur2(RULES.touristTax)} pro Person ab 15 Jahren und Nacht für den Tourismusverband Alpbachtal. Wie in Österreich vorgeschrieben, melden wir alle Gäste bei der Anreise an.`],
   ],
@@ -97,7 +97,8 @@ const C = de ? {
     'The whole house with 300 m², garden and parking',
     'Final cleaning',
     'Bed linen and towels',
-    'Electricity, heating and firewood',
+    'Soap, dishwasher tabs and toilet paper',
+    'Electricity, heating, firewood and pellets',
     'Wi-Fi throughout the house',
     'Alpbachtal Card for every guest: four mountain lifts in summer, regional and ski buses all year',
     'Personal hosts, reachable throughout your stay',
@@ -107,8 +108,7 @@ const C = de ? {
     ['Tourist tax', `${eur2(RULES.touristTax)} per person aged 15+ per night`],
     ['Dogs', `${eur(RULES.dogPerNight)} per dog per night, two at most`],
     ['Two nights', `low season only, + ${eur(RULES.shortStay.surcharge)} per stay`],
-    ['EV charging', 'billed by use'],
-    ['Services', 'private chef, grocery service, ski passes, transfers – by arrangement'],
+    ['EV charging', 'nearest charging station in Breitenbach village centre'],
   ],
   advEyebrow: 'Your benefits', advTitle: 'Book early, stay longer.',
   adv: [
@@ -128,8 +128,8 @@ const C = de ? {
   terms: [
     ['Minimum stay', `${SEASONS.low.minNights} to ${SEASONS.peak.minNights} nights depending on the season; two nights on request in low season.`],
     ['Arrival & departure', 'Check-in from 4 pm, earlier by arrangement. Check-out by 10 am.'],
-    ['Payment', '30 % deposit on booking, balance 30 days before arrival, both by bank transfer.'],
-    ['Cancellation', 'Free of charge up to 60 days before arrival, 50 % from 59 to 30 days, 100 % of the rental price after that. We recommend travel cancellation insurance.'],
+    ['Payment', '30 % deposit of the total price on booking (by invoice), balance 30 days before arrival, both by bank transfer.'],
+    ['Cancellation', 'Free of charge up to 31 days before arrival. From 30 days before arrival 30 %, from 7 days 70 %, on the day of arrival from 6 pm and for no-shows 90 % of the total price. We recommend travel cancellation insurance.'],
     ['Dogs', `Up to two dogs, ${eur(RULES.dogPerNight)} per dog per night. There is a fenced area at the house.`],
     ['Tourist tax & registration', `${eur2(RULES.touristTax)} per person aged 15+ per night for the Alpbachtal tourism board. As required in Austria, we register all guests on arrival.`],
   ],
