@@ -7,10 +7,10 @@ const { lang } = Astro.props;
 const C = lang === 'de'
   ? { eyebrow: 'Gästestimmen', title: 'Was Gäste erzählen.', stars: (n: number) => `${n} von 5 Sternen`, sample: 'Beispiel',
       note: 'Beispieltexte für die Vorschau – vor dem Livegang durch echte Gästebewertungen ersetzt.',
-      rating: `Ø ${String(RATING.score).replace('.', ',')} von 5 aus ${RATING.count} Bewertungen auf ${RATING.source}` }
+      rating: `Ø ${String(RATING.score).replace('.', ',')} von 5 aus ${RATING.count} Bewertungen` }
   : { eyebrow: 'Guest reviews', title: 'What guests say.', stars: (n: number) => `${n} out of 5 stars`, sample: 'Sample',
       note: 'Sample texts for this preview – replaced by real guest reviews before launch.',
-      rating: `Average ${RATING.score} out of 5 from ${RATING.count} reviews on ${RATING.source}` };
+      rating: `Average ${RATING.score} out of 5 from ${RATING.count} reviews` };
 const items = REVIEWS.filter((r) => !r.sample || SHOW_SAMPLES);
 const STAR = 'M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.2l-4.94 2.6.94-5.5-4-3.9 5.53-.8z';
 ---

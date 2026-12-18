@@ -25,8 +25,8 @@ const LABELS = {
     { x: 294, y: 455, de: 'Eckbank', en: 'Corner bench', small: true },
     { x: 402, y: 470, de: 'Doppelzimmer', en: 'Double room' },
     { x: 177, y: 618, de: 'Zweibettzimmer', en: 'Two-bed room' },
-    { x: 378, y: 612, de: 'Bad', en: 'Bath' },
-    { x: 431, y: 553, de: 'Privat', en: 'Private', small: true },
+    { x: 418, y: 592, de: 'Bad', en: 'Bath' },
+    { x: 348, y: 631, de: 'Privat', en: 'Private', small: true, rot: true },
   ],
 } as const;
 
@@ -51,7 +51,7 @@ const box = (vb: string) => vb.split(' ').map(Number);
             <path d={p.wall} class="plan__wall" />
           </svg>
           {LABELS[key].map((l) => (
-            <span class:list={['plan__label', { 'plan__label--small': 'small' in l && l.small }]} style={`left:${(4 + ((l.x - vx) / vw) * 92).toFixed(2)}%;top:${(4 + ((l.y - vy) / vh) * 92).toFixed(2)}%`}>{l[lang]}</span>
+            <span class:list={['plan__label', { 'plan__label--small': 'small' in l && l.small, 'plan__label--rot': 'rot' in l && l.rot }]} style={`left:${(4 + ((l.x - vx) / vw) * 92).toFixed(2)}%;top:${(4 + ((l.y - vy) / vh) * 92).toFixed(2)}%`}>{l[lang]}</span>
           ))}
         </div>
       </figure>
@@ -75,6 +75,7 @@ const box = (vb: string) => vb.split(' ').map(Number);
     background: rgb(251 248 246 / 0.88); padding: 0.18em 0.35em; border-radius: 2px;
   }
   .plan__label--small { font-family: var(--font-text); font-size: clamp(0.7rem, 0.64rem + 0.2vw, 0.78rem); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--ink-2); }
+  .plan__label--rot { transform: translate(-50%, -50%) rotate(-90deg); }
   .plans__note { grid-column: 1 / -1; margin-top: calc(var(--space-s) * -1); }
   @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
 </style>

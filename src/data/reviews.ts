@@ -1,5 +1,5 @@
 /**
- * Guest reviews on the home page (DE/EN). Real reviews from Belvilla since 18 Dec 2026.
+ * Guest reviews on the home page (DE/EN). Real guest reviews since 18 Dec 2026.
  *
  * `sample: true` marks placeholder texts for the design preview. They show a visible "Beispiel" / "Sample" tag
  * and are left out of every hosted build (Cloudflare Pages and other CI builds set CF_PAGES or CI), so they can
@@ -17,11 +17,11 @@ export interface Review {
 /** Samples only in local builds (the preview); SHOW_SAMPLE_REVIEWS=1 forces them on. */
 export const SHOW_SAMPLES = process.env.SHOW_SAMPLE_REVIEWS === '1' || !(process.env.CI || process.env.CF_PAGES);
 
-/** Overall score on Belvilla (hosts' dashboard, 18 Dec 2026). */
-export const RATING = { score: 4.5, count: 37, source: 'Belvilla' };
+/** Overall guest score (hosts' booking-platform dashboard, 18 Dec 2026). The platform is deliberately not named on the site. */
+export const RATING = { score: 4.5, count: 37 };
 
-/** Real guest reviews from Belvilla (hosts' dashboard, 18 Dec 2026), names shortened to an initial.
- *  The texts by Herr B. and Herr D. are Belvilla's German translations of the originals. */
+/** Real guest reviews (hosts' booking-platform dashboard, 18 Dec 2026), names shortened to an initial.
+ *  The texts by Herr B. and Herr D. are the platform's German translations of the originals. */
 export const REVIEWS: Review[] = [
   {
     stars: 5,
