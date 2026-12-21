@@ -1,0 +1,220 @@
+---
+import type { Lang } from '../i18n/routes';
+import { FERATEL } from '../data/booking';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const T = de ? {
+  eyebrow: 'Belegung', title: 'Frei oder belegt?',
+  text: 'Der Kalender kommt direkt aus unserem Buchungssystem. Tippen Sie auf einen freien Tag für die Anreise und auf einen zweiten für die Abreise – das Anfrageformular wird dann ausgefüllt.',
+  free: 'frei', booked: 'belegt', pick: 'Ihre Auswahl',
+  loading: 'Belegung wird geladen …',
+  error: 'Die Belegung lässt sich gerade nicht laden. Fragen Sie einfach an – wir antworten innerhalb von 24 Stunden.',
+  more: 'Weitere Monate', less: 'Weniger Monate',
+  chooseDep: 'Jetzt den Abreisetag wählen.',
+  blocked: 'In diesem Zeitraum ist das Haus nicht durchgehend frei. Bitte einen anderen Zeitraum wählen.',
+  nights: (n: number) => (n === 1 ? '1 Nacht' : `${n} Nächte`),
+  toForm: 'Weiter zur Anfrage',
+  reset: 'Auswahl löschen',
+  weekdays: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+  locale: 'de-AT',
+  freeDay: 'frei', bookedDay: 'belegt',
+} : {
+  eyebrow: 'Availability', title: 'Free or booked?',
+  text: 'This calendar comes straight from our booking system. Tap a free day for arrival and a second one for departure – the enquiry form is then filled in for you.',
+  free: 'free', booked: 'booked', pick: 'Your dates',
+  loading: 'Loading availability …',
+  error: 'Availability cannot be loaded right now. Just send us an enquiry – we reply within 24 hours.',
+  more: 'More months', less: 'Fewer months',
+  chooseDep: 'Now choose your departure day.',
+  blocked: 'The house is not free for the whole period. Please choose other dates.',
+  nights: (n: number) => (n === 1 ? '1 night' : `${n} nights`),
+  toForm: 'Continue to enquiry',
+  reset: 'Clear dates',
+  weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+  locale: 'en-GB',
+  freeDay: 'free', bookedDay: 'booked',
+};
+const cfg = JSON.stringify({ ...T, nights: undefined, nightsOne: T.nights(1), nightsMany: T.nights(2).replace('2', '{n}'), lang, feratel: FERATEL });
+---
+<section class="section avail" id="belegung" aria-labelledby="avail-title">
+  <div class="wrap">
+    <div class="head avail__head">
+      <div>
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h2 id="avail-title">{T.title}</h2>
+      </div>
+      <p class="muted measure">{T.text}</p>
+    </div>
+    <ul class="avail__legend" aria-label={de ? 'Legende' : 'Legend'}>
+      <li><span class="sw sw--free"></span>{T.free}</li>
+      <li><span class="sw sw--booked"></span>{T.booked}</li>
+      <li><span class="sw sw--pick"></span>{T.pick}</li>
+    </ul>
+    <div class="avail__cal" data-avail aria-live="polite">
+      <p class="avail__msg" data-avail-msg>{T.loading}</p>
+    </div>
+    <div class="avail__bar" data-avail-bar hidden>
+      <p class="avail__sel" data-avail-sel></p>
+      <div class="avail__actions">
+        <button type="button" class="btn btn--ghost" data-avail-reset>{T.reset}</button>
+        <a class="btn" href="#anfrage" data-avail-go>{T.toForm} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <button type="button" class="avail__more" data-avail-more hidden>{T.more}</button>
+  </div>
+  <script type="application/json" data-avail-i18n set:html={cfg} />
+</section>
+
+<script>
+  type Day = { date: string; available: number };
+  const root = document.querySelector<HTMLElement>('[data-avail]');
+  const T = JSON.parse(document.querySelector('[data-avail-i18n]')?.textContent || '{}');
+  if (root && T.feratel) {
+    const F = T.feratel;
+    const msg = root.querySelector<HTMLElement>('[data-avail-msg]')!;
+    const bar = document.querySelector<HTMLElement>('[data-avail-bar]')!;
+    const sel = document.querySelector<HTMLElement>('[data-avail-sel]')!;
+    const more = document.querySelector<HTMLButtonElement>('[data-avail-more]')!;
+    const DAY = 86_400_000;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const isoOf = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+    const toDate = (s: string) => new Date(`${s}T00:00:00Z`);
+    const now = new Date();
+    const today = isoOf(now.getFullYear(), now.getMonth(), now.getDate());
+    const first = new Date(Date.UTC(now.getFullYear(), now.getMonth(), 1));
+    const last = new Date(Date.UTC(now.getFullYear(), now.getMonth() + F.months, 0));
+    const fmtMonth = new Intl.DateTimeFormat(T.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const fmtDay = new Intl.DateTimeFormat(T.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const free = new Map<string, boolean>();
+    let arrival: string | null = null, departure: string | null = null, showAll = false;
+
+    const nightsBetween = (a: string, b: string) => Math.round((toDate(b).getTime() - toDate(a).getTime()) / DAY);
+    const allFree = (a: string, b: string) => {
+      for (let t = toDate(a).getTime(); t < toDate(b).getTime(); t += DAY) if (!free.get(new Date(t).toISOString().slice(0, 10))) return false;
+      return true;
+    };
+
+    function render() {
+      const months: string[] = [];
+      const count = showAll ? F.months : Math.min(8, F.months);
+      for (let i = 0; i < count; i++) {
+        const y = first.getUTCFullYear(), m = first.getUTCMonth() + i;
+        const d0 = new Date(Date.UTC(y, m, 1));
+        const yy = d0.getUTCFullYear(), mm = d0.getUTCMonth();
+        const days = new Date(Date.UTC(yy, mm + 1, 0)).getUTCDate();
+        const lead = (d0.getUTCDay() + 6) % 7;
+        let cells = '';
+        for (let k = 0; k < lead; k++) cells += '<span class="d d--blank" aria-hidden="true"></span>';
+        for (let d = 1; d <= days; d++) {
+          const s = isoOf(yy, mm, d);
+          const past = s < today;
+          const ok = free.get(s) === true;
+          const inSel = arrival && (s === arrival || (departure && s > arrival && s <= departure));
+          const cls = ['d', past ? 'd--past' : ok ? 'd--free' : 'd--booked', inSel ? 'd--pick' : '', s === arrival ? 'd--start' : '', s === departure ? 'd--end' : ''].join(' ');
+          // a booked day can still be a departure day
+          const clickable = !past && (ok || (arrival && !departure && s > arrival));
+          const label = `${fmtDay.format(toDate(s))}, ${past ? '' : ok ? T.freeDay : T.bookedDay}`;
+          cells += clickable
+            ? `<button type="button" class="${cls}" data-day="${s}" aria-label="${label}" aria-pressed="${inSel ? 'true' : 'false'}">${d}</button>`
+            : `<span class="${cls}" aria-label="${label}">${d}</span>`;
+        }
+        months.push(`<div class="m"><p class="m__t">${fmtMonth.format(d0)}</p><div class="m__g">${T.weekdays.map((w: string) => `<span class="w">${w}</span>`).join('')}${cells}</div></div>`);
+      }
+      root!.innerHTML = `<div class="avail__grid">${months.join('')}</div>`;
+      more.hidden = F.months <= 8;
+      more.textContent = showAll ? T.less : T.more;
+    }
+
+    function setForm() {
+      const a = document.querySelector<HTMLInputElement>('#f-arrival');
+      const d = document.querySelector<HTMLInputElement>('#f-departure');
+      if (!a || !d) return;
+      a.value = arrival || '';
+      d.value = departure || '';
+      [a, d].forEach((el) => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    }
+
+    function status(text: string) {
+      bar.hidden = !arrival;
+      sel.textContent = text;
+    }
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-day]');
+      if (!b) return;
+      const s = b.dataset.day!;
+      if (!arrival || departure || s <= arrival) {
+        if (!free.get(s)) return;
+        arrival = s; departure = null;
+        status(`${fmtDay.format(toDate(s))} → ${T.chooseDep}`);
+      } else if (!allFree(arrival, s)) {
+        status(T.blocked);
+        render();
+        return;
+      } else {
+        departure = s;
+        const n = nightsBetween(arrival, departure);
+        status(`${fmtDay.format(toDate(arrival))} – ${fmtDay.format(toDate(departure))} · ${n === 1 ? T.nightsOne : T.nightsMany.replace('{n}', String(n))}`);
+        setForm();
+      }
+      render();
+      root.querySelector<HTMLButtonElement>(`[data-day="${s}"]`)?.focus();
+    });
+
+    document.querySelector('[data-avail-reset]')!.addEventListener('click', () => {
+      arrival = departure = null; status(''); setForm(); render();
+    });
+    more.addEventListener('click', () => { showAll = !showAll; render(); });
+
+    const q = (d: Date) => `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
+    const url = `${F.api}/${F.owner}/${T.lang}/accommodations/${F.db}/products/${F.productId}`
+      + `?fields=availabilityCalendar(fromDate:%22${q(first)}%22,toDate:%22${q(last)}%22){date,available}&currency=EUR&spId=${F.spId}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    fetch(url, { headers: { 'DW-Source': 'dwapp-accommodation', 'DW-SessionId': `Z${Date.now()}` }, signal: ctrl.signal })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((j: { availabilityCalendar?: Day[] }) => {
+        const days = j.availabilityCalendar || [];
+        if (!days.length) throw new Error('empty');
+        for (const d of days) free.set(d.date.slice(0, 10), d.available > 0);
+        render();
+      })
+      .catch(() => { msg.textContent = T.error; msg.classList.add('is-error'); })
+      .finally(() => clearTimeout(timer));
+  }
+</script>
+
+<style>
+  .avail { background: var(--rose-1); }
+  .avail__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-m); align-items: end; }
+  .avail__legend { list-style: none; margin: 0 0 var(--space-m); padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: var(--step--1); color: var(--ink-2); }
+  .avail__legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .sw { width: 1rem; height: 1rem; border-radius: 2px; display: inline-block; }
+  .sw--free { background: var(--field); border: 1px solid var(--line-strong); }
+  .sw--booked { background: var(--rose-3); background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(42 31 34 / 0.18) 3px 4px); }
+  .sw--pick { background: var(--rot); }
+  .avail__msg { margin: 0; padding: var(--space-m); background: var(--paper); color: var(--ink-2); }
+  .avail__msg.is-error { color: var(--rot); }
+  .avail__cal :global(.avail__grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: var(--space-m) clamp(1rem, 2.5vw, 2.25rem); }
+  .avail__cal :global(.m) { background: var(--paper); padding: clamp(0.9rem, 1.6vw, 1.25rem); }
+  .avail__cal :global(.m__t) { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: var(--step-1); }
+  .avail__cal :global(.m__g) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .avail__cal :global(.w) { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); text-align: center; padding-bottom: 0.25rem; }
+  .avail__cal :global(.d) { font: inherit; font-size: var(--step--1); font-variant-numeric: tabular-nums; aspect-ratio: 1; min-height: 2.2rem; display: grid; place-items: center; border: 0; border-radius: 2px; padding: 0; color: var(--ink); background: transparent; }
+  .avail__cal :global(.d--free) { background: var(--field); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .avail__cal :global(button.d) { cursor: pointer; }
+  .avail__cal :global(button.d--free:hover) { box-shadow: inset 0 0 0 2px var(--rot); }
+  .avail__cal :global(.d--booked) { background: var(--rose-3); background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(42 31 34 / 0.18) 3px 4px); color: var(--ink-2); text-decoration: line-through; text-decoration-color: rgb(42 31 34 / 0.35); }
+  .avail__cal :global(.d--past) { color: rgb(42 31 34 / 0.3); }
+  .avail__cal :global(.d--pick) { background: var(--rot) !important; background-image: none !important; color: var(--creme); text-decoration: none; box-shadow: none; }
+  .avail__cal :global(.d--start), .avail__cal :global(.d--end) { font-weight: 700; }
+  .avail__cal :global(button.d:focus-visible) { outline: 2px solid var(--rot); outline-offset: 2px; }
+  .avail__bar { margin-top: var(--space-m); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-s); background: var(--paper); padding: var(--space-s) var(--space-m); border-left: 3px solid var(--rot); }
+  .avail__sel { margin: 0; font-weight: 600; }
+  .avail__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .avail__more { margin-top: var(--space-m); font: inherit; font-weight: 600; font-size: var(--step--1); color: var(--rot); background: transparent; border: 1px solid var(--rot); padding: 0.7rem 1.2rem; cursor: pointer; }
+  .avail__more:hover { background: var(--rot); color: var(--creme); }
+  @media (max-width: 900px) { .avail__head { grid-template-columns: 1fr; } }
+</style>

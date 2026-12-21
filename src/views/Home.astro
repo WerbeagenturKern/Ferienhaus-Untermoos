@@ -7,7 +7,6 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SeasonTable from '../components/SeasonTable.astro';
 import Carousel from '../components/Carousel.astro';
-import NextPage from '../components/NextPage.astro';
 import Reviews from '../components/Reviews.astro';
 import { url, type Lang } from '../i18n/routes';
 import { fmtEUR } from '../i18n/ui';
@@ -36,7 +35,7 @@ const C = de ? {
   facts: [
     { n: '18', u: 'km', l: 'zur SkiWelt Wilder Kaiser' }, { n: '11', u: 'km', l: 'zu zwei Naturbadeseen' },
     { n: '4', u: '', l: 'Skigebiete in unter einer Stunde' }, { n: '4', u: '', l: 'Bergbahnen im Sommer gratis' },
-    { n: '0', u: '€', l: 'extra für Reinigung, Wäsche und Energie' }, { n: '2', u: '', l: 'Hunde willkommen' },
+    { n: '0', u: '€', l: 'extra für Reinigung, Wäsche und Energie' }, { n: '2', u: '', l: 'Hunde willkommen, € 15 pro Hund und Nacht' },
   ],
   roomsEyebrow: 'Rundgang', roomsTitle: 'Altes Holz. Viel Platz. Ein Tisch für alle.',
   tour: [
@@ -46,12 +45,11 @@ const C = de ? {
     { slot: 'bedroom-1', id: 'doppelzimmer-eg', meta: '2 Betten · Erdgeschoss', text: 'Eisenbett und Sitzecke – für alle, die keine Treppe möchten.' },
     { slot: 'bedroom-2d', id: 'familienzimmer', meta: '4 Betten · Obergeschoss', text: 'Das größte Zimmer: Doppelbett und zwei Einzelbetten, auf Wunsch mit Beistell- oder Kinderbett.' },
     { slot: 'bedroom-3', id: 'zweibettzimmer', meta: '2 Betten · Obergeschoss', text: 'Zwei Holzbetten, ein Sofa und Kunst an der Wand.' },
-    { slot: 'bedroom-4c', id: 'doppelzimmer-og', meta: '2 Betten · Obergeschoss', text: 'Alte Blockwände, eine Sitzecke und abends indirektes Licht.' },
-    { slot: 'bath', id: 'baeder', meta: 'Erd- und Obergeschoss', text: 'Zwei Bäder und vier WCs: Holz, Glas und ein Becken aus versteinertem Holz; das Bad im Obergeschoss ist seit Frühjahr 2026 neu.' },
+    { slot: 'bedroom-4c', id: 'doppelzimmer-og', meta: '2 Betten · Obergeschoss', text: 'Alte Blockwände, eine Sitzecke, eine ausziehbare Couch und abends indirektes Licht.' },
+    { slot: 'bath', id: 'baeder', meta: 'Erd- und Obergeschoss', text: 'Zwei Bäder und vier WCs: Holz, Glas und ein Becken aus versteinertem Holz; das Bad im Obergeschoss ist seit Frühjahr 2026 neu, im Erdgeschoss gibt es eine Badewanne.' },
     { slot: 'table', id: 'draussen', meta: 'Draußen', text: 'Frühstück am Holztisch neben der roten Tür, abends ein Glas im Garten.' },
   ],
   tourLabel: 'Rundgang durch das Haus', allPhotos: (n: number) => `Alle ${n} Bilder`,
-  next: 'Grundriss, Räume und Ausstattung – Raum für Raum.',
   roomsLink: 'Alle Räume und die Ausstattung', photosLink: 'Alle Bilder',
   seasonsEyebrow: 'Zwei Jahreszeiten', seasonsTitle: 'Winter wie Sommer: das Alpbachtal vor der Tür.',
   winter: {
@@ -62,26 +60,26 @@ const C = de ? {
   summer: {
     eyebrow: 'Sommer', title: 'Seen, Almen, Bergbahnen inklusive.',
     text: 'Mit der Alpbachtal Card fahren Sie im Sommer kostenlos mit vier Bergbahnen, baden im Reintaler See und nutzen alle Regiobusse. Die Kundler Klamm liegt 7 km vom Haus, Reintaler und Berglsteiner See 11 km.',
-    list: ['Unbegrenzt: Wiedersbergerhorn, Reitherkogel, Markbachjoch und Schatzberg', 'Baden im Reintaler See, Reither Badesee und in den Freibädern Münster und Brixlegg', '27-Loch-Golf im Golfclub Wilder Kaiser in Ellmau, 27 km'],
+    list: ['Unbegrenzt: Wiedersbergerhorn, Reitherkogel, Markbachjoch und Schatzberg', 'Baden im Reintaler See, Reither Badesee und in den Freibädern Kundl, Münster und Brixlegg'],
   },
   locEyebrow: 'Lage', locTitle: 'Ruhig gelegen. Schnell überall.',
   locText: `Untermoos liegt auf ${p.elevationM} Metern in einem Weiler über dem Inntal, umgeben von Wiesen und Wäldern – abseits vom Durchzugsverkehr und doch zentral zwischen Alpbachtal, Kitzbüheler Alpen und Kufstein. Ins Dorf sind es 4 km, zur Bushaltestelle 250 m; Innsbruck ist knapp eine Stunde entfernt, München knapp eineinhalb.`,
   locLink: 'Region & Anreise',
   inclEyebrow: 'Inklusive', inclTitle: 'Ein Preis. Ohne Kleingedrucktes.',
   inclText: 'Keine Energiepauschale, keine Wäschegebühr, keine Endreinigung extra. Nur die Ortstaxe kommt dazu.',
-  incl: ['Endreinigung', 'Bettwäsche & Handtücher', 'Strom, Heizung & Brennholz', 'WLAN', 'Parkplätze am Haus', 'Alpbachtal Card – im Sommer mit vier Bergbahnen'],
+  incl: ['Endreinigung', 'Bettwäsche & Handtücher', 'Seife, Spültabs & WC-Papier', 'Strom, Heizung, Brennholz & Pellets', 'WLAN', '3 Parkplätze am Haus', 'Alpbachtal Card – im Sommer mit vier Bergbahnen'],
   extrasTitle: 'Auf Wunsch organisieren wir',
-  extras: ['Private Chef für einen Abend', 'Lebensmittel, die bei Ihrer Ankunft warten', 'Skipässe & Skiverleih', 'Transfer von Flughafen oder Bahnhof', 'Babyausstattung'],
+  extras: ['Babyausstattung: 2 Hochstühle, Babybett und Gitterbett'],
   hostEyebrow: 'Gastgeber', hostTitle: 'Ein Haus mit Menschen dahinter.',
   hostText: 'Renoviert hat das Bauernhaus ein Bildhauer, der hier aufgewachsen ist – gleich nebenan liegen die Bildhauerei Ruprechter und der Alpwerk-Shop mit Zirbenprodukten. Im Garten stehen Skulpturen, auf dem Tisch wartet zur Begrüßung ein Schnapserl vom selbstgebrannten Obstler.',
-  hostText2: 'Erich und Sonja Ruprechter sind persönlich für Sie da: bei der Ankunft, mit Tipps für Touren und Tische, und wenn etwas fehlt. Anfragen beantworten sie innerhalb von 24 Stunden.',
+  hostText2: 'Erich oder Sonja Ruprechter sind persönlich für Sie da: bei der Ankunft, mit Tipps für Restaurants und Unternehmungen in der Umgebung, und wenn etwas fehlt. Anfragen beantworten sie innerhalb von 24 Stunden.',
   hostNames: 'Erich und Sonja Ruprechter', hostRole: 'Ihre Gastgeber · Breitenbach am Inn', hostCard: 'Kontakt zu den Gastgebern',
   hostPhone: 'Telefon', hostMail: 'E-Mail', hostReplyLabel: 'Antwort', hostReply: 'innerhalb von 24 Stunden', hostCta: 'Verfügbarkeit anfragen',
   occEyebrow: 'Für wen', occTitle: 'Gemacht für Gruppen, die zusammen sein wollen.',
   occ: [
-    { k: 'familie', title: 'Familie & Generationen', text: 'Ein Schlafzimmer im Erdgeschoss für die Großeltern, Spielplatz und eingezäunter Garten für Kinder und Hund.' },
-    { k: 'freunde', title: 'Freunde & Skiwoche', text: 'Vier Skigebiete in Reichweite, Skiraum, Stube und Dartecke. Im Winter ab rund € 59 pro Person und Nacht.' },
-    { k: 'team', title: 'Team-Offsite', text: 'Unter der Woche in Neben- und Zwischensaison: der Küchentisch für zehn, die Stube als zweiter Raum, WLAN, Catering auf Wunsch.' },
+    { k: 'familie', title: 'Familie & Generationen', text: 'Ein Schlafzimmer im Erdgeschoss für die Großeltern, kleiner Spielplatz und eingezäunter Garten für Kinder und Hund.' },
+    { k: 'freunde', title: 'Freunde & Skiwoche', text: 'Vier Skigebiete in Reichweite, Stube und Dartecke. Im Winter ab rund € 49 pro Person und Nacht.' },
+    { k: 'team', title: 'Team-Offsite', text: 'Unter der Woche in Neben- und Zwischensaison: der Küchentisch für zehn, die Stube als zweiter Raum, WLAN im ganzen Haus.' },
     { k: 'feste', title: 'Feste & Familientreffen', text: 'Runde Geburtstage, Jubiläen, Wiedersehen: ein Haus, eine Tafel, keine Fremden am Nebentisch.' },
   ],
   occLink: 'Alle Anlässe',
@@ -101,7 +99,7 @@ const C = de ? {
   facts: [
     { n: '18', u: 'km', l: 'to SkiWelt Wilder Kaiser' }, { n: '11', u: 'km', l: 'to two natural swimming lakes' },
     { n: '4', u: '', l: 'ski areas within an hour' }, { n: '4', u: '', l: 'mountain lifts free in summer' },
-    { n: '€0', u: '', l: 'extra for cleaning, linen or energy' }, { n: '2', u: '', l: 'dogs welcome' },
+    { n: '€0', u: '', l: 'extra for cleaning, linen or energy' }, { n: '2', u: '', l: 'dogs welcome, €15 per dog per night' },
   ],
   roomsEyebrow: 'Walk-through', roomsTitle: 'Old timber. Plenty of space. One table for everyone.',
   tour: [
@@ -111,12 +109,11 @@ const C = de ? {
     { slot: 'bedroom-1', id: 'doppelzimmer-eg', meta: '2 beds · ground floor', text: 'An iron bed and a seating corner – for anyone who prefers no stairs.' },
     { slot: 'bedroom-2d', id: 'familienzimmer', meta: '4 beds · first floor', text: 'The largest room: a double bed and two single beds, bedside crib or cot on request.' },
     { slot: 'bedroom-3', id: 'zweibettzimmer', meta: '2 beds · first floor', text: 'Two wooden beds, a sofa and art on the walls.' },
-    { slot: 'bedroom-4c', id: 'doppelzimmer-og', meta: '2 beds · first floor', text: 'Old log walls, a seating corner and soft indirect light in the evening.' },
-    { slot: 'bath', id: 'baeder', meta: 'Ground and first floor', text: 'Two bathrooms and four WCs: timber, glass and a petrified-wood basin; the first-floor bathroom is new since spring 2026.' },
+    { slot: 'bedroom-4c', id: 'doppelzimmer-og', meta: '2 beds · first floor', text: 'Old log walls, a seating corner, a pull-out couch and soft indirect light in the evening.' },
+    { slot: 'bath', id: 'baeder', meta: 'Ground and first floor', text: 'Two bathrooms and four WCs: timber, glass and a petrified-wood basin; the first-floor bathroom is new since spring 2026, and the ground floor has a bathtub.' },
     { slot: 'table', id: 'draussen', meta: 'Outside', text: 'Breakfast at the wooden table by the red door, a glass in the garden at night.' },
   ],
   tourLabel: 'A walk through the house', allPhotos: (n: number) => `All ${n} photos`,
-  next: 'Floor plans, rooms and amenities – room by room.',
   roomsLink: 'All rooms and amenities', photosLink: 'All photos',
   seasonsEyebrow: 'Two seasons', seasonsTitle: 'Winter or summer: the Alpbachtal on your doorstep.',
   winter: {
@@ -127,26 +124,26 @@ const C = de ? {
   summer: {
     eyebrow: 'Summer', title: 'Lakes, alpine pastures, lifts included.',
     text: 'With the Alpbachtal Card you ride four mountain lifts for free in summer, swim in Lake Reintal and use all regional buses. The Kundl Gorge is 7 km from the house, Lakes Reintal and Berglstein 11 km.',
-    list: ['Unlimited rides: Wiedersbergerhorn, Reitherkogel, Markbachjoch and Schatzberg', 'Swimming at Lake Reintal, Reith bathing lake and the Münster and Brixlegg lidos', '27-hole golf at Golfclub Wilder Kaiser in Ellmau, 27 km'],
+    list: ['Unlimited rides: Wiedersbergerhorn, Reitherkogel, Markbachjoch and Schatzberg', 'Swimming at Lake Reintal, Reith bathing lake and the Kundl, Münster and Brixlegg lidos'],
   },
   locEyebrow: 'Location', locTitle: 'Quiet. And close to everything.',
   locText: `Untermoos sits at ${p.elevationM} metres in a hamlet above the Inn valley, surrounded by meadows and forest – away from through traffic, yet central between the Alpbachtal, the Kitzbühel Alps and Kufstein. The village is 4 km away, the bus stop 250 m; Innsbruck is just under an hour away, Munich just under an hour and a half.`,
   locLink: 'Region & getting here',
   inclEyebrow: 'Included', inclTitle: 'One price. No small print.',
   inclText: 'No energy surcharge, no linen fee, no separate cleaning charge. Only the local tourist tax is added.',
-  incl: ['Final cleaning', 'Bed linen & towels', 'Electricity, heating & firewood', 'Wi-Fi', 'Parking at the house', 'Alpbachtal Card – four mountain lifts in summer'],
+  incl: ['Final cleaning', 'Bed linen & towels', 'Soap, dishwasher tabs & toilet paper', 'Electricity, heating, firewood & pellets', 'Wi-Fi', '3 parking spaces at the house', 'Alpbachtal Card – four mountain lifts in summer'],
   extrasTitle: 'On request we arrange',
-  extras: ['A private chef for an evening', 'Groceries waiting on arrival', 'Ski passes & ski hire', 'Transfers from airport or station', 'Baby equipment'],
+  extras: ['Baby equipment: 2 high chairs, a baby bed and a cot'],
   hostEyebrow: 'Your hosts', hostTitle: 'A house with people behind it.',
   hostText: 'The farmhouse was renovated by a sculptor who grew up here – the Ruprechter sculpture workshop and the Alpwerk shop with Swiss stone pine products are right next door. Sculptures stand in the garden, and a glass of the hosts’ home-distilled Obstler waits on the table when you arrive.',
-  hostText2: 'Erich and Sonja Ruprechter look after you in person: on arrival, with tips for hikes and tables, and whenever something is missing. They answer enquiries within 24 hours.',
+  hostText2: 'Erich or Sonja Ruprechter look after you in person: on arrival, with tips for restaurants and things to do nearby, and whenever something is missing. They answer enquiries within 24 hours.',
   hostNames: 'Erich and Sonja Ruprechter', hostRole: 'Your hosts · Breitenbach am Inn', hostCard: 'Contact your hosts',
   hostPhone: 'Phone', hostMail: 'Email', hostReplyLabel: 'Reply', hostReply: 'within 24 hours', hostCta: 'Check availability',
   occEyebrow: 'Who it is for', occTitle: 'Made for groups who want to be together.',
   occ: [
-    { k: 'familie', title: 'Family & generations', text: 'A ground-floor bedroom for grandparents, a playground and fenced garden for children and dogs.' },
-    { k: 'freunde', title: 'Friends & ski week', text: 'Four ski areas within reach, a ski room, the Stube and a darts corner. In winter from about €59 per person per night.' },
-    { k: 'team', title: 'Team offsite', text: 'Midweek in low and mid season: the kitchen table for ten, the Stube as a second room, Wi-Fi, catering on request.' },
+    { k: 'familie', title: 'Family & generations', text: 'A ground-floor bedroom for grandparents, a small playground and a fenced garden for children and dogs.' },
+    { k: 'freunde', title: 'Friends & ski week', text: 'Four ski areas within reach, the Stube and a darts corner. In winter from about €49 per person per night.' },
+    { k: 'team', title: 'Team offsite', text: 'Midweek in low and mid season: the kitchen table for ten, the Stube as a second room, Wi-Fi throughout.' },
     { k: 'feste', title: 'Celebrations & reunions', text: 'Milestone birthdays, anniversaries, reunions: one house, one table, no strangers at the next table.' },
   ],
   occLink: 'All occasions',
@@ -328,7 +325,6 @@ const tour = C.tour.map((t) => ({ slot: t.slot as Slot, title: sectionTitle(t.id
     <div class="wrap"><Faq lang={lang} /></div>
   </section>
 
-  <NextPage lang={lang} to="house" photo="kachelofen" text={C.next} />
 
   <CtaBand lang={lang} />
 </Base>

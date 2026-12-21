@@ -94,12 +94,12 @@ export const AMENITIES = {
     'Kachelofen mit Ofenbank', 'Alter Holzherd', 'Pelletofen im Hausgang', 'Heizpaneele in allen Schlafzimmern', 'Voll ausgestattete Küche', 'Geschirrspüler',
     'Kaffeemaschine', 'Speisekammer', 'Waschraum mit Waschmaschine & Trockner', 'WLAN (kostenlos)', 'Sat-TV & Stereoanlage', 'Bücherkasten zum Schmökern', 'Dartecke',
     'Holzbalkon über die ganze Front', 'Eckbank im oberen Hausgang', 'Sonnenterrasse', 'Garten mit Holz-Sitzgarnitur und Sonnenschirm', 'Liegestühle', 'Weber-Grill', 'Spielplatz', 'Eingezäunter Bereich für Hunde',
-    'Parkplätze direkt am Haus', 'Skiraum', 'Bettwäsche & Handtücher', 'Beistell- oder Kinderbett & Hochstuhl auf Wunsch', 'Nichtraucherhaus', 'E-Auto laden möglich (nach Verbrauch)',
+    '3 Parkplätze direkt am Haus', 'Bettwäsche & Handtücher', 'Seife, Spültabs & WC-Papier', 'Babybett, Gitterbett & 2 Hochstühle auf Wunsch', 'Nichtraucherhaus',
   ],
   en: [
     'Tiled stove with stove bench', 'Old wood-fired range', 'Pellet stove in the hallway', 'Heating panels in every bedroom', 'Fully equipped kitchen', 'Dishwasher',
     'Coffee machine', 'Pantry', 'Laundry room with washing machine & dryer', 'Free Wi-Fi', 'Satellite TV & stereo', 'Old bookcase full of books', 'Darts corner',
     'Timber balcony across the full front', 'Corner bench in the upstairs hallway', 'Sun terrace', 'Garden with wooden seating and parasol', 'Deck chairs', 'Weber barbecue', 'Playground', 'Fenced area for dogs',
-    'Parking right at the house', 'Ski room', 'Bed linen & towels', 'Bedside crib or cot & high chair on request', 'Non-smoking house', 'EV charging possible (billed by use)',
+    '3 parking spaces right at the house', 'Bed linen & towels', 'Soap, dishwasher tabs & toilet paper', 'Baby bed, cot & 2 high chairs on request', 'Non-smoking house',
   ],
 } as const;

@@ -3,10 +3,12 @@
  * Validates the enquiry and emails it to the hosts via Resend (https://resend.com).
  * Environment (Pages → Settings → Variables and secrets):
  *   RESEND_API_KEY  secret, required
- *   ENQUIRY_TO      recipient, e.g. sonja.ruprechter@icloud.com
+ *   ENQUIRY_TO      recipient(s), comma-separated – defaults to the hosts' address below
  *   ENQUIRY_FROM    verified sender, e.g. "Untermoos <anfrage@ferienhaus-untermoos.at>"
  * No data is stored here; the guest's address is set as Reply-To so the hosts answer directly.
  */
+/** Every enquiry goes to Sonja Ruprechter (hosts' instruction, 18 Dec 2026). */
+const HOST_EMAIL = 'sonja.ruprechter@icloud.com';
 const MAX_BYTES = 20_000;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
@@ -70,7 +72,7 @@ export async function onRequestPost({ request, env }) {
   if (d.consent !== 'on' && d.consent !== true) problems.push('consent');
   if (problems.length) return json(422, { ok: false, error: 'invalid', fields: problems });
 
-  if (!env.RESEND_API_KEY || !env.ENQUIRY_TO || !env.ENQUIRY_FROM) return json(503, { ok: false, error: 'not-configured' });
+  if (!env.RESEND_API_KEY || !env.ENQUIRY_FROM) return json(503, { ok: false, error: 'not-configured' });
 
   const fmtDate = (s) => s.split('-').reverse().join('.');
   const eur = (n) => new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
@@ -98,7 +100,7 @@ export async function onRequestPost({ request, env }) {
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       from: env.ENQUIRY_FROM,
-      to: env.ENQUIRY_TO.split(',').map((s) => s.trim()).filter(Boolean),
+      to: (env.ENQUIRY_TO || HOST_EMAIL).split(',').map((s) => s.trim()).filter(Boolean),
       reply_to: email,
       subject: `Anfrage ${fmtDate(arrival)}–${fmtDate(departure)} · ${adults + children} Gäste · ${name}`,
       text: lines.join('\n'),
