@@ -17,6 +17,6 @@ export const GALLERY: GallerySection[] = [
   { id: 'doppelzimmer-og', room: 'bedroom-4', slots: ['bedroom-4c', 'bedroom-4', 'bedroom-4b', 'bedroom-4d'] },
   { id: 'baeder', de: 'Bäder', en: 'Bathrooms', slots: ['bath', 'bath-og', 'bath-3', 'bath-4', 'bath-2', 'bath-basin', 'bath-5', 'wc'] },
   { id: 'draussen', de: 'Garten & Terrasse', en: 'Garden & terrace', slots: ['hero-summer', 'exterior', 'fence-flowers', 'garden', 'deckchairs', 'terrace', 'facade-summer', 'entrance', 'table', 'welcome', 'edelweiss', 'sculpture-wall', 'sculpture-fence', 'visitor', 'balcony', 'deckchair', 'exterior-angle', 'apple-tree', 'sunset', 'garden-2', 'stone-bench', 'schnaps', 'welcome-glasses', 'table-detail', 'exterior-tree'] },
-  { id: 'winter', de: 'Winter', en: 'Winter', slots: ['hero-winter', 'winter-snow'] },
+  { id: 'winter', de: 'Winter', en: 'Winter', slots: ['hero-winter', 'winter-haus', 'winter-snow', 'winter-brauch', 'winter-brauch-abend', 'winter-wiese', 'winter-weg'] },
   { id: 'umgebung', de: 'Umgebung', en: 'Surroundings', slots: ['view-2', 'alm', 'moor', 'moor-2', 'moor-meadow', 'meadow', 'track', 'old-tree', 'cows', 'cows-2', 'forest-path', 'trail', 'bus-stop'] },
 ];
