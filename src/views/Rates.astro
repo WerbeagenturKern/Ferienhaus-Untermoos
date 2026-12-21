@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import SeasonTable from '../components/SeasonTable.astro';
 import Enquiry from '../components/Enquiry.astro';
+import Availability from '../components/Availability.astro';
 import Faq from '../components/Faq.astro';
 import SectionNav from '../components/SectionNav.astro';
 import { ROUTES, type Lang } from '../i18n/routes';
@@ -227,6 +228,8 @@ const jsonLd = [
       </dl>
     </div>
   </section>
+
+  <Availability lang={lang} />
 
   <section class="section enquiry-section">
     <div class="wrap"><Enquiry lang={lang} /></div>
