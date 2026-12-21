@@ -20,6 +20,7 @@ const T = de ? {
   weekdays: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
   locale: 'de-AT',
   freeDay: 'frei', bookedDay: 'belegt',
+  snapshot: 'Vorschau: Belegung mit Stand {d}. Auf der Website wird sie live aus dem Buchungssystem geladen.',
 } : {
   eyebrow: 'Availability', title: 'Free or booked?',
   text: 'This calendar comes straight from our booking system. Tap a free day for arrival and a second one for departure – the enquiry form is then filled in for you.',
@@ -35,6 +36,7 @@ const T = de ? {
   weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
   locale: 'en-GB',
   freeDay: 'free', bookedDay: 'booked',
+  snapshot: 'Preview: availability as of {d}. On the website it is loaded live from the booking system.',
 };
 const cfg = JSON.stringify({ ...T, nights: undefined, nightsOne: T.nights(1), nightsMany: T.nights(2).replace('2', '{n}'), lang, feratel: FERATEL });
 ---
@@ -52,6 +54,7 @@ const cfg = JSON.stringify({ ...T, nights: undefined, nightsOne: T.nights(1), ni
       <li><span class="sw sw--booked"></span>{T.booked}</li>
       <li><span class="sw sw--pick"></span>{T.pick}</li>
     </ul>
+    <p class="avail__note" data-avail-note hidden></p>
     <div class="avail__cal" data-avail aria-live="polite">
       <p class="avail__msg" data-avail-msg>{T.loading}</p>
     </div>
@@ -181,7 +184,17 @@ const cfg = JSON.stringify({ ...T, nights: undefined, nightsOne: T.nights(1), ni
         for (const d of days) free.set(d.date.slice(0, 10), d.available > 0);
         render();
       })
-      .catch(() => { msg.textContent = T.error; msg.classList.add('is-error'); })
+      .catch(() => {
+        // Previews that may not call feratel get a dated snapshot injected (tools/preview-bundle.mjs callers).
+        const snap = (window as any).__UNTERMOOS_AVAIL__ as { asOf: string; days: Record<string, boolean> } | undefined;
+        if (snap) {
+          for (const [d, ok] of Object.entries(snap.days)) free.set(d, ok);
+          render();
+          const note = document.querySelector<HTMLElement>('[data-avail-note]')!;
+          note.textContent = T.snapshot.replace('{d}', snap.asOf);
+          note.hidden = false;
+        } else { msg.textContent = T.error; msg.classList.add('is-error'); }
+      })
       .finally(() => clearTimeout(timer));
   }
 </script>
@@ -197,6 +210,7 @@ const cfg = JSON.stringify({ ...T, nights: undefined, nightsOne: T.nights(1), ni
   .sw--pick { background: var(--rot); }
   .avail__msg { margin: 0; padding: var(--space-m); background: var(--paper); color: var(--ink-2); }
   .avail__msg.is-error { color: var(--rot); }
+  .avail__note { margin: 0 0 var(--space-s); font-size: var(--step--1); color: var(--ink-2); }
   .avail__cal :global(.avail__grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: var(--space-m) clamp(1rem, 2.5vw, 2.25rem); }
   .avail__cal :global(.m) { background: var(--paper); padding: clamp(0.9rem, 1.6vw, 1.25rem); }
   .avail__cal :global(.m__t) { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: var(--step-1); }
