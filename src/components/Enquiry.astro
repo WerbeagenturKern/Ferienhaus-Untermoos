@@ -2,6 +2,7 @@
 import type { Lang } from '../i18n/routes';
 import { url } from '../i18n/routes';
 import { PROPERTY } from '../data/property';
+import { WEB3FORMS_KEY, WEB3FORMS_URL } from '../data/forms';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -37,7 +38,7 @@ const T = de ? {
   fallbackTitle: 'Almost there – please send us this enquiry by email.', fallbackText: 'Direct sending is not available right now. Copy the text or open it in your email app:',
   copy: 'Copy text', copied: 'Copied', openMail: 'Open email', required: 'required',
 };
-const i18n = JSON.stringify({ ...T, lang, email: PROPERTY.host.email });
+const i18n = JSON.stringify({ ...T, lang, email: PROPERTY.host.email, formKey: WEB3FORMS_KEY, formUrl: WEB3FORMS_URL });
 ---
 <section class="enquiry" id="anfrage" aria-labelledby="enquiry-title">
   <form class="enquiry__form" data-enquiry novalidate>
