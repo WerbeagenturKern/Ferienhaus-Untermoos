@@ -38,6 +38,8 @@ const t = UI[lang];
     {!noindex && <link rel="canonical" href={canonical} />}
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
+    {/* Google Search Console: ownership of https://www.ferienhaus-untermoos.at (URL-prefix property) */}
+    <meta name="google-site-verification" content="XNh5V8YAI6laVgTFY_U_esP2G7haxUtQKhPn7ZL_trc" />
     <meta name="theme-color" content="#fbf8f6" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
