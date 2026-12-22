@@ -1,9 +1,8 @@
-# Public preview of the website on GitHub Pages: https://stefangruber001.github.io/Chalet-Untermoos/
-# Flat bundle with relative links (tools/preview-bundle.mjs --standalone), every page noindex.
-# The enquiry form has no mail backend here and opens a prepared e-mail instead.
-# Sample reviews are shown with their "Beispiel" tag; the live site (Cloudflare Pages) never builds them.
+# The website www.ferienhaus-untermoos.at on GitHub Pages (custom domain set in Settings → Pages).
+# Live build: indexable (canonical URLs, sitemap.xml, robots.txt), real reviews only, redirect pages for
+# the old site's URLs (tools/static-redirects.mjs). Enquiries are sent via Web3Forms (src/data/forms.ts).
 # One-time setup: repository Settings → Pages → Build and deployment → Source: GitHub Actions.
-name: Preview on GitHub Pages
+name: Website on GitHub Pages
 
 on:
   push:
@@ -36,12 +35,10 @@ jobs:
           key: astro-${{ hashFiles('src/assets/**', 'package-lock.json') }}
           restore-keys: astro-
       - run: npm run build
-        env:
-          SHOW_SAMPLE_REVIEWS: '1'
-      - run: node tools/preview-bundle.mjs pages --standalone --site=https://stefangruber001.github.io/Chalet-Untermoos/
+      - run: node tools/static-redirects.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: pages
+          path: dist
 
   deploy:
     needs: build

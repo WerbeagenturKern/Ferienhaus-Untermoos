@@ -138,9 +138,20 @@ export function initEnquiry() {
       try {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 9000);
-        const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+        if (T.formKey) {
+          // Web3Forms: emails the enquiry to the hosts; the guest's address is set as reply-to.
+          const subject = `${de ? 'Anfrage' : 'Enquiry'} Untermoos ${data.arrival || ''}–${data.departure || ''} · ${data.name}`;
+          const res = await fetch(T.formUrl, {
+            method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, signal: ctrl.signal,
+            body: JSON.stringify({ access_key: T.formKey, subject, from_name: 'Website Untermoos', name: data.name, email: data.email, replyto: data.email, message: mailText(data) }),
+          });
+          const j = await res.json().catch(() => ({}));
+          ok = res.ok && j.success !== false;
+        } else {
+          const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+          ok = res.ok;
+        }
         clearTimeout(timer);
-        ok = res.ok;
       } catch { ok = false; }
     } else {
       ok = true; // honeypot: quietly accept

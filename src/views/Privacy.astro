@@ -11,19 +11,22 @@ const h = p.host;
 ---
 {de ? (
   <LegalPage lang="de" route="privacy" title="Datenschutz | Untermoos" description="Datenschutzerklärung des Ferienhauses Untermoos: keine Cookies, kein Tracking, Anfragen nur zur Bearbeitung Ihrer Buchungsanfrage."
-    eyebrow="Rechtliches" heading="Datenschutz" updated="Stand: Oktober 2026">
+    eyebrow="Rechtliches" heading="Datenschutz" updated="Stand: Dezember 2026">
     <h2>Kurz gesagt</h2>
-    <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Werbe-Tools und lädt keine Inhalte von Drittanbietern; Schriften und Bilder kommen von unserem eigenen Server. Personenbezogene Daten verarbeiten wir nur, wenn Sie uns eine Anfrage senden – und nur, um diese zu beantworten.</p>
+    <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Werbe-Tools; Schriften und Bilder kommen von unserem eigenen Server. Einzige Ausnahme ist der Belegungskalender auf der Preisseite, der die Belegung direkt aus unserem Buchungssystem bei feratel lädt. Personenbezogene Daten verarbeiten wir nur, wenn Sie uns eine Anfrage senden – und nur, um diese zu beantworten.</p>
 
     <h2>Verantwortlich</h2>
     <address>{h.company} · {h.name}<br />{p.address.street}, {p.address.postalCode} {p.address.locality}, Österreich<br /><a href={`mailto:${h.email}`}>{h.email}</a> · {h.phoneDisplay}</address>
 
     <h2>Hosting und Server-Protokolle</h2>
-    <p>Die Website wird über Cloudflare Pages ausgeliefert (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp, um die Website sicher und schnell auszuliefern und Angriffe abzuwehren. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Mit Cloudflare besteht ein Auftragsverarbeitungsvertrag.</p>
+    <p>Die Website wird über GitHub Pages ausgeliefert (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp, um die Website sicher auszuliefern und Missbrauch abzuwehren. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework (Art. 45 DSGVO).</p>
+
+    <h2>Belegungskalender</h2>
+    <p>Auf der Seite „Preise &amp; Anfrage“ lädt Ihr Browser die aktuelle Belegung unseres Hauses direkt aus dem Buchungssystem der feratel media technologies AG (Innsbruck), das der Tourismusverband Alpbachtal betreibt. Dabei werden Ihre IP-Adresse und technische Daten des Aufrufs an feratel übermittelt. Rechtsgrundlage ist unser berechtigtes Interesse, Ihnen freie Termine aktuell anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
     <h2>Anfrageformular und E-Mail</h2>
-    <p>Wenn Sie das Anfrageformular nutzen, verarbeiten wir Ihre Angaben: Name, E-Mail-Adresse, optional Telefonnummer, Reisezeitraum, Anzahl der Gäste und Hunde, Anlass, gewünschte Services und Ihre Nachricht. Zweck ist die Beantwortung Ihrer Anfrage und die Vorbereitung eines Angebots; Rechtsgrundlage sind vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).</p>
-    <p>Die Anfrage wird über eine Server-Funktion bei Cloudflare an den E-Mail-Dienst Resend (Plus Five Five, Inc., USA) übergeben, der sie an unser Postfach zustellt. Resend ist nach dem EU-US Data Privacy Framework zertifiziert; mit Resend besteht ein Auftragsverarbeitungsvertrag. Unser Postfach wird bei Apple iCloud geführt. Wenn Sie uns direkt per E-Mail schreiben, gilt das Gleiche.</p>
+    <p>Wenn Sie das Anfrageformular nutzen, verarbeiten wir Ihre Angaben: Name, E-Mail-Adresse, optional Telefonnummer, Reisezeitraum, Anzahl der Gäste und Hunde, Anlass, Wünsche und Ihre Nachricht. Zweck ist die Beantwortung Ihrer Anfrage und die Vorbereitung eines Angebots; Rechtsgrundlage sind vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).</p>
+    <p>Die Anfrage wird über den Formulardienst Web3Forms (web3forms.com) per E-Mail an unser Postfach zugestellt; Web3Forms verarbeitet Ihre Angaben nur für diese Zustellung. Unser Postfach wird bei Apple iCloud geführt. Wenn Sie uns direkt per E-Mail schreiben, gilt das Gleiche.</p>
     <p>Anfragen, aus denen keine Buchung entsteht, löschen wir spätestens zwölf Monate nach dem letzten Kontakt. Kommt es zur Buchung, bewahren wir die Daten so lange auf, wie es gesetzlich vorgeschrieben ist (insbesondere sieben Jahre nach § 132 Bundesabgabenordnung).</p>
 
     <h2>Gästeregistrierung</h2>
@@ -38,19 +41,22 @@ const h = p.host;
   </LegalPage>
 ) : (
   <LegalPage lang="en" route="privacy" title="Privacy | Untermoos" description="Privacy policy of the Untermoos holiday house: no cookies, no tracking, enquiries used only to answer your booking request."
-    eyebrow="Legal" heading="Privacy" updated="Last updated: October 2026">
+    eyebrow="Legal" heading="Privacy" updated="Last updated: December 2026">
     <h2>In short</h2>
-    <p>This website sets no cookies, uses no analytics or advertising tools and loads no third-party content; fonts and images are served from our own server. We only process personal data when you send us an enquiry – and only to answer it.</p>
+    <p>This website sets no cookies and uses no analytics or advertising tools; fonts and images are served from our own server. The one exception is the availability calendar on the rates page, which loads availability directly from our booking system at feratel. We only process personal data when you send us an enquiry – and only to answer it.</p>
 
     <h2>Controller</h2>
     <address>{h.company} · {h.name}<br />{p.address.street}, {p.address.postalCode} {p.address.locality}, Austria<br /><a href={`mailto:${h.email}`}>{h.email}</a> · {h.phoneDisplay}</address>
 
     <h2>Hosting and server logs</h2>
-    <p>The website is delivered via Cloudflare Pages (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). When you visit, Cloudflare processes technically necessary data such as IP address, date and time, the page requested and browser type, in order to deliver the site securely and quickly and to fend off attacks. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU-US Data Privacy Framework; transfers to the USA rely on the European Commission’s adequacy decision (Art. 45 GDPR). A data processing agreement is in place with Cloudflare.</p>
+    <p>The website is delivered via GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit, GitHub processes technically necessary data such as IP address, date and time, the page requested and browser type, in order to deliver the site securely and prevent abuse. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR). Transfers to the USA rely on the EU-US Data Privacy Framework (Art. 45 GDPR).</p>
+
+    <h2>Availability calendar</h2>
+    <p>On the “Rates &amp; enquiry” page your browser loads our house’s current availability directly from the booking system of feratel media technologies AG (Innsbruck), operated by the Alpbachtal tourism board. Your IP address and technical details of the request are transmitted to feratel. The legal basis is our legitimate interest in showing you up-to-date free dates (Art. 6(1)(f) GDPR).</p>
 
     <h2>Enquiry form and email</h2>
-    <p>When you use the enquiry form, we process the details you provide: name, email address, optionally phone number, travel dates, number of guests and dogs, occasion, requested services and your message. The purpose is to answer your enquiry and prepare an offer; the legal basis is steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).</p>
-    <p>The enquiry is passed by a server function at Cloudflare to the email service Resend (Plus Five Five, Inc., USA), which delivers it to our mailbox. Resend is certified under the EU-US Data Privacy Framework; a data processing agreement is in place with Resend. Our mailbox is hosted by Apple iCloud. The same applies if you email us directly.</p>
+    <p>When you use the enquiry form, we process the details you provide: name, email address, optionally phone number, travel dates, number of guests and dogs, occasion, requests and your message. The purpose is to answer your enquiry and prepare an offer; the legal basis is steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).</p>
+    <p>The enquiry is delivered to our mailbox by email via the form service Web3Forms (web3forms.com), which processes your details only for this delivery. Our mailbox is hosted by Apple iCloud. The same applies if you email us directly.</p>
     <p>Enquiries that do not lead to a booking are deleted no later than twelve months after the last contact. If you book, we keep the data for as long as the law requires (in particular seven years under § 132 of the Austrian Federal Fiscal Code).</p>
 
     <h2>Guest registration</h2>
