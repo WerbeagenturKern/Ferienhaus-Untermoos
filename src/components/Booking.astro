@@ -1,0 +1,73 @@
+---
+/**
+ * Online booking: the official feratel "booking&more" widget (Deskline DW5), as generated in the hosts'
+ * feratel WebClient (Zusatzmodule → Website Widgets → Widget Code Generator → "Einbau in Website mit
+ * Java Script Code"). A booking made here goes straight into feratel and blocks the dates there.
+ * Colours are set in feratel (Hauptaktion #8C1D2B, Sekundär #2A1F22).
+ */
+import type { Lang } from '../i18n/routes';
+import { FERATEL } from '../data/booking';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const settings = JSON.stringify({
+  lang,
+  localStorageId: FERATEL.widgetId,
+  // the site already shows photos and the description; the widget keeps the booking steps and feratel's legal footer
+  profileOverrides: ['accommodation.showGallery=false', 'accommodation.showFooter=true', 'accommodation.showImpress=true', 'accommodation.showDataSecurity=true'],
+  context: { serviceIds: [], productIds: [], packageIds: [] },
+});
+const T = de ? {
+  eyebrow: 'Online buchen', title: 'Termin wählen, direkt buchen.',
+  text: 'Anreise und Abreise wählen, Gäste eintragen, „Verfügbarkeit prüfen“ – und das Haus direkt verbindlich buchen. Die Buchung läuft über das Buchungssystem des Tourismusverbands Alpbachtal (feratel); Ihr Termin ist damit sofort für Sie reserviert.',
+  noscript: 'Für die Online-Buchung bitte JavaScript aktivieren – oder schreiben Sie uns unten eine Anfrage.',
+  loading: 'Buchungssystem wird geladen …',
+} : {
+  eyebrow: 'Book online', title: 'Pick your dates, book directly.',
+  text: 'Choose arrival and departure, enter your group, “Check availability” – and book the house directly. Booking runs through the booking system of the Alpbachtal tourism board (feratel); your dates are reserved for you straight away.',
+  noscript: 'Please enable JavaScript to book online – or send us an enquiry below.',
+  loading: 'Loading the booking system …',
+};
+---
+<section class="section booking" id="anfrage" aria-labelledby="booking-title">
+  <div class="wrap">
+    <div class="head booking__head">
+      <div>
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h2 id="booking-title">{T.title}</h2>
+      </div>
+      <p class="muted measure">{T.text}</p>
+    </div>
+    <div class="booking__widget">
+      <p class="booking__loading" data-booking-loading>{T.loading}</p>
+      <dwapp-accommodation></dwapp-accommodation>
+      <noscript><p>{T.noscript}</p></noscript>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ settings, widgetId: FERATEL.widgetId, src: FERATEL.widgetScript }}>
+  window.dw = window.dw || function () { (dw.q = dw.q || []).push(arguments); };
+  dw('settings', widgetId, JSON.parse(settings));
+  (function () {
+    var s = document.createElement('script');
+    s.async = true; s.src = src;
+    document.head.appendChild(s);
+    // hide the loading line once the widget has drawn itself
+    var el = document.querySelector('dwapp-accommodation');
+    var msg = document.querySelector('[data-booking-loading]');
+    var t = setInterval(function () {
+      if (el && (el.shadowRoot || el.children.length) && el.getBoundingClientRect().height > 60) { if (msg) msg.hidden = true; clearInterval(t); }
+    }, 500);
+    setTimeout(function () { clearInterval(t); }, 30000);
+  })();
+</script>
+
+<style>
+  .booking { background: var(--paper); scroll-margin-top: var(--hdr-h); }
+  .booking__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-m); align-items: end; }
+  .booking__widget { min-height: 420px; }
+  .booking__loading { color: var(--ink-2); padding: var(--space-m) 0; }
+  @media (max-width: 900px) { .booking__head { grid-template-columns: 1fr; } }
+</style>

@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const de = lang === 'de';
 const T = de ? {
-  title: 'Ihre Anfrage', intro: 'Wählen Sie Zeitraum und Gruppe – Sie sehen sofort einen unverbindlichen Richtpreis. Wir antworten innerhalb von 24 Stunden mit einem persönlichen Angebot.',
+  title: 'Fragen oder besondere Wünsche?', intro: 'Größere Gruppe, ein Fest, ein Hund mehr oder einfach eine Frage? Schreiben Sie uns – Sie sehen sofort einen unverbindlichen Richtpreis, und wir antworten innerhalb von 24 Stunden persönlich.',
   arrival: 'Anreise', departure: 'Abreise', adults: 'Erwachsene & Jugendliche ab 16', children: 'Kinder unter 16', dogs: 'Hunde',
   occasion: 'Anlass', occasions: ['Familienurlaub', 'Freunde & Skiwoche', 'Team-Offsite', 'Feier / Familientreffen', 'Anderer Anlass'],
   extras: 'Auf Wunsch', extraList: ['Babyausstattung (Hochstuhl, Babybett, Gitterbett)'],
@@ -23,7 +23,7 @@ const T = de ? {
   fallbackTitle: 'Fast geschafft – bitte senden Sie uns diese Anfrage per E-Mail.', fallbackText: 'Der direkte Versand ist gerade nicht verfügbar. Kopieren Sie den Text oder öffnen Sie ihn in Ihrem E-Mail-Programm:',
   copy: 'Text kopieren', copied: 'Kopiert', openMail: 'E-Mail öffnen', required: 'Pflichtfeld',
 } : {
-  title: 'Your enquiry', intro: 'Choose your dates and group – you will see an indicative price straight away. We reply within 24 hours with a personal offer.',
+  title: 'Questions or special requests?', intro: 'A bigger group, a celebration, an extra dog or just a question? Write to us – you see an indicative price straight away, and we reply personally within 24 hours.',
   arrival: 'Arrival', departure: 'Departure', adults: 'Adults & teens 16+', children: 'Children under 16', dogs: 'Dogs',
   occasion: 'Occasion', occasions: ['Family holiday', 'Friends & ski week', 'Team offsite', 'Celebration / family reunion', 'Other'],
   extras: 'On request', extraList: ['Baby equipment (high chair, baby bed, cot)'],
@@ -40,7 +40,7 @@ const T = de ? {
 };
 const i18n = JSON.stringify({ ...T, lang, email: PROPERTY.host.email, formKey: WEB3FORMS_KEY, formUrl: WEB3FORMS_URL });
 ---
-<section class="enquiry" id="anfrage" aria-labelledby="enquiry-title">
+<section class="enquiry" id="fragen" aria-labelledby="enquiry-title">
   <form class="enquiry__form" data-enquiry novalidate>
     <div class="enquiry__head">
       <p class="eyebrow">{de ? 'Anfrage & Richtpreis' : 'Enquiry & indicative price'}</p>
