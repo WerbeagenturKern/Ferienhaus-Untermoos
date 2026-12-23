@@ -2,7 +2,8 @@
  * Rates – whole house, up to 10 guests, per night.
  * INCLUDED: final cleaning, bed linen & towels, electricity, heating (incl. wood), Wi-Fi, parking,
  * Alpbachtal Card. EXCLUDED: tourist tax (€3.50 per person 16+ per night), dogs, extra services.
- * Prices per night as in the hosts' feratel price templates (as of 18 Dec 2026): Nebensaison 280,
+ * Prices per night as in the hosts' feratel price templates (as of 18 Dec 2026). Nebensaison is charged like
+ * STANDARD (350) – feratel shows "ab 350 €" (hosts, 23 Dec 2026); former Nebensaison template 280,
  * STANDARD 350 (shown as mid season), Winter-Neben-Saison 490, Sommer-Haupt-Saison 560,
  * Winter-Haupt-Saison 690 – each for 1–10 guests. Keep in sync with feratel.
  * Dates are inclusive arrival nights (from ≤ night ≤ to).
@@ -10,7 +11,7 @@
 export type SeasonKey = 'low' | 'shoulder' | 'winter' | 'summer' | 'peak';
 
 export const SEASONS: Record<SeasonKey, { rate: number; minNights: number; de: string; en: string; deShort: string; enShort: string }> = {
-  low: { rate: 280, minNights: 3, de: 'Nebensaison', en: 'Low season', deShort: 'Nebensaison', enShort: 'Low season' },
+  low: { rate: 350, minNights: 3, de: 'Nebensaison', en: 'Low season', deShort: 'Nebensaison', enShort: 'Low season' },
   shoulder: { rate: 350, minNights: 4, de: 'Zwischensaison', en: 'Mid season', deShort: 'Zwischensaison', enShort: 'Mid season' },
   winter: { rate: 490, minNights: 5, de: 'Winter-Nebensaison', en: 'Winter low season', deShort: 'Winter-Nebensaison', enShort: 'Winter low season' },
   summer: { rate: 560, minNights: 7, de: 'Sommer-Hauptsaison', en: 'Summer high season', deShort: 'Sommer-Hauptsaison', enShort: 'Summer high season' },
@@ -35,8 +36,6 @@ export const RULES = {
   absoluteMinNights: 2,
   dogPerNight: 15, // up to 2 dogs – hosts' edit 18 Dec 2026 (facts: 15 EUR; FAQ edit said 12 'prüfen')
   touristTax: 3.5,
-  earlyBird: { monthsAhead: 6, discount: 0.05 },
-  longStay: { fromNights: 14, discount: 0.1 },
   currency: 'EUR',
 };
 

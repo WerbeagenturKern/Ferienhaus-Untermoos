@@ -54,11 +54,7 @@ export function initEnquiry() {
     }
     const arrivalSeason = SEASONS[seasonFor(iso(a))];
     const minNights = Math.max(arrivalSeason.minNights, RULES.absoluteMinNights);
-    const monthsAhead = (a.getTime() - Date.now()) / (DAY * 30.44);
-    const early = monthsAhead >= RULES.earlyBird.monthsAhead ? RULES.earlyBird.discount : 0;
-    const long = nights >= RULES.longStay.fromNights ? RULES.longStay.discount : 0;
-    const discRate = Math.max(early, long);
-    const discount = Math.round(base * discRate);
+    const discount = 0; // no early-booking or long-stay discounts (hosts, 23 Dec 2026)
     const shortStay = nights < RULES.shortStay.belowNights ? RULES.shortStay.surcharge : 0;
     const dogFee = dogs * nights * RULES.dogPerNight;
     const tax = adults * nights * RULES.touristTax;
@@ -66,7 +62,6 @@ export function initEnquiry() {
 
     const rows: [string, string][] = [];
     bySeason.forEach((v, k) => rows.push([`${SEASONS[k as keyof typeof SEASONS][de ? 'deShort' : 'enShort']} · ${v.n} × ${money.format(v.sum / v.n)}`, money.format(v.sum)]));
-    if (discount) rows.push([`${T.discount} ${Math.round(discRate * 100)} % (${long >= early ? (de ? 'ab 14 Nächten' : '14+ nights') : (de ? 'Frühbucher' : 'early booking')})`, `− ${money.format(discount)}`]);
     if (shortStay) rows.push([de ? 'Kurzaufenthalt (unter 3 Nächten)' : 'Short stay (under 3 nights)', money.format(shortStay)]);
     if (dogFee) rows.push([`${T.dogsLine} · ${dogs} × ${nights}`, money.format(dogFee)]);
     rows.push([`${T.tax} · ${adults} × ${nights} × ${money2.format(RULES.touristTax)}`, Number.isInteger(tax) ? money.format(tax) : money2.format(tax)]);
