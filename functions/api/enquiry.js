@@ -80,7 +80,7 @@ export async function onRequestPost({ request, env }) {
     `Neue Anfrage über ferienhaus-untermoos.at (${lang.toUpperCase()})`,
     '',
     `Zeitraum:   ${fmtDate(arrival)} – ${fmtDate(departure)}${nights ? ` (${nights} Nächte)` : ''}`,
-    `Gäste:      ${adults} ab 15 Jahren, ${children} Kinder unter 15, ${dogs} Hund(e)`,
+    `Gäste:      ${adults} ab 16 Jahren, ${children} Kinder unter 16, ${dogs} Hund(e)`,
     `Anlass:     ${occasion || '–'}`,
     `Wünsche:    ${extras.length ? extras.join(', ') : '–'}`,
     `Richtpreis: ${total !== null ? `${eur(total)} (unverbindlich, laut Rechner)` : '–'}`,

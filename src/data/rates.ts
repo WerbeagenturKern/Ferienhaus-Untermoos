@@ -1,7 +1,7 @@
 /**
  * Rates – whole house, up to 10 guests, per night.
  * INCLUDED: final cleaning, bed linen & towels, electricity, heating (incl. wood), Wi-Fi, parking,
- * Alpbachtal Card. EXCLUDED: tourist tax (€3.50 per person 15+ per night), dogs, extra services.
+ * Alpbachtal Card. EXCLUDED: tourist tax (€3.50 per person 16+ per night), dogs, extra services.
  * Prices per night as in the hosts' feratel price templates (as of 18 Dec 2026): Nebensaison 280,
  * STANDARD 350 (shown as mid season), Winter-Neben-Saison 490, Sommer-Haupt-Saison 560,
  * Winter-Haupt-Saison 690 – each for 1–10 guests. Keep in sync with feratel.

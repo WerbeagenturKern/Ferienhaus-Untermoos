@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const de = lang === 'de';
 const T = de ? {
   title: 'Ihre Anfrage', intro: 'Wählen Sie Zeitraum und Gruppe – Sie sehen sofort einen unverbindlichen Richtpreis. Wir antworten innerhalb von 24 Stunden mit einem persönlichen Angebot.',
-  arrival: 'Anreise', departure: 'Abreise', adults: 'Erwachsene & Jugendliche ab 15', children: 'Kinder unter 15', dogs: 'Hunde',
+  arrival: 'Anreise', departure: 'Abreise', adults: 'Erwachsene & Jugendliche ab 16', children: 'Kinder unter 16', dogs: 'Hunde',
   occasion: 'Anlass', occasions: ['Familienurlaub', 'Freunde & Skiwoche', 'Team-Offsite', 'Feier / Familientreffen', 'Anderer Anlass'],
   extras: 'Auf Wunsch', extraList: ['Babyausstattung (Hochstuhl, Babybett, Gitterbett)'],
   name: 'Name', email: 'E-Mail', phone: 'Telefon (optional)', message: 'Nachricht (optional)',
@@ -24,7 +24,7 @@ const T = de ? {
   copy: 'Text kopieren', copied: 'Kopiert', openMail: 'E-Mail öffnen', required: 'Pflichtfeld',
 } : {
   title: 'Your enquiry', intro: 'Choose your dates and group – you will see an indicative price straight away. We reply within 24 hours with a personal offer.',
-  arrival: 'Arrival', departure: 'Departure', adults: 'Adults & teens 15+', children: 'Children under 15', dogs: 'Dogs',
+  arrival: 'Arrival', departure: 'Departure', adults: 'Adults & teens 16+', children: 'Children under 16', dogs: 'Dogs',
   occasion: 'Occasion', occasions: ['Family holiday', 'Friends & ski week', 'Team offsite', 'Celebration / family reunion', 'Other'],
   extras: 'On request', extraList: ['Baby equipment (high chair, baby bed, cot)'],
   name: 'Name', email: 'Email', phone: 'Phone (optional)', message: 'Message (optional)',
