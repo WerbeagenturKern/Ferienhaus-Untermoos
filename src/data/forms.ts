@@ -5,5 +5,5 @@
  * and is public by design – it only allows sending to that address.
  * Empty key = the form falls back to /api/enquiry (Cloudflare) and then to a prepared e-mail.
  */
-export const WEB3FORMS_KEY = '';
+export const WEB3FORMS_KEY = '8a1917d4-c58a-4ee2-8ea0-8e5f8d2e5e5b';
 export const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
