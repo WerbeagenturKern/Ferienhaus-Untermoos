@@ -55,13 +55,6 @@ const C = de ? {
     [`Zwei Nächte`, `nur in der Nebensaison, + ${eur(RULES.shortStay.surcharge)} pro Aufenthalt`],
     [`E-Auto laden`, `nächste E-Ladestation im Ortszentrum Breitenbach`],
   ],
-  advEyebrow: 'Ihre Vorteile', advTitle: 'Früh buchen, länger bleiben.',
-  adv: [
-    { n: `${Math.round(RULES.earlyBird.discount * 100)} %`, t: 'Frühbucher', d: `bei Buchung mindestens ${RULES.earlyBird.monthsAhead} Monate vor Anreise` },
-    { n: `${Math.round(RULES.longStay.discount * 100)} %`, t: 'Langer Aufenthalt', d: `ab ${RULES.longStay.fromNights} Nächten` },
-    { n: '0 %', t: 'Plattformgebühr', d: 'direkt bei den Gastgebern' },
-  ],
-  advNote: 'Vorteile sind nicht kombinierbar, es gilt der höhere.',
   stepsEyebrow: 'So buchen Sie', stepsTitle: 'Vier Schritte bis zur Anreise.',
   steps: [
     { t: 'Freie Tage finden', d: 'Der Belegungskalender zeigt live, wann das Haus frei ist.' },
@@ -112,13 +105,6 @@ const C = de ? {
     ['Two nights', `low season only, + ${eur(RULES.shortStay.surcharge)} per stay`],
     ['EV charging', 'nearest charging station in Breitenbach village centre'],
   ],
-  advEyebrow: 'Your benefits', advTitle: 'Book early, stay longer.',
-  adv: [
-    { n: `${Math.round(RULES.earlyBird.discount * 100)} %`, t: 'Early booking', d: `when you book at least ${RULES.earlyBird.monthsAhead} months ahead` },
-    { n: `${Math.round(RULES.longStay.discount * 100)} %`, t: 'Long stay', d: `from ${RULES.longStay.fromNights} nights` },
-    { n: '0 %', t: 'Platform fee', d: 'direct with your hosts' },
-  ],
-  advNote: 'Benefits cannot be combined; the higher one applies.',
   stepsEyebrow: 'How to book', stepsTitle: 'Four steps to your arrival.',
   steps: [
     { t: 'Find free dates', d: 'The availability calendar shows live when the house is free.' },
@@ -150,8 +136,8 @@ const jsonLd = [
   </Hero>
 
   <SectionNav label={de ? 'Abschnitte' : 'Sections'} items={de
-    ? [{ id: 'preise', label: 'Preise' }, { id: 'inklusive', label: 'Inklusive' }, { id: 'vorteile', label: 'Vorteile' }, { id: 'buchen', label: 'So buchen' }, { id: 'konditionen', label: 'Konditionen' }, { id: 'belegung', label: 'Belegung' }, { id: 'anfrage', label: 'Buchen' }, { id: 'fragen', label: 'Fragen' }, { id: 'faq', label: 'FAQ' }]
-    : [{ id: 'preise', label: 'Rates' }, { id: 'inklusive', label: 'Included' }, { id: 'vorteile', label: 'Benefits' }, { id: 'buchen', label: 'How to book' }, { id: 'konditionen', label: 'Terms' }, { id: 'belegung', label: 'Availability' }, { id: 'anfrage', label: 'Book' }, { id: 'fragen', label: 'Questions' }, { id: 'faq', label: 'FAQ' }]} />
+    ? [{ id: 'preise', label: 'Preise' }, { id: 'inklusive', label: 'Inklusive' }, { id: 'buchen', label: 'So buchen' }, { id: 'konditionen', label: 'Konditionen' }, { id: 'belegung', label: 'Belegung' }, { id: 'anfrage', label: 'Buchen' }, { id: 'fragen', label: 'Fragen' }, { id: 'faq', label: 'FAQ' }]
+    : [{ id: 'preise', label: 'Rates' }, { id: 'inklusive', label: 'Included' }, { id: 'buchen', label: 'How to book' }, { id: 'konditionen', label: 'Terms' }, { id: 'belegung', label: 'Availability' }, { id: 'anfrage', label: 'Book' }, { id: 'fragen', label: 'Questions' }, { id: 'faq', label: 'FAQ' }]} />
 
   <section class="section rates" id="preise" aria-labelledby="rates-title">
     <div class="wrap grid">
@@ -186,21 +172,6 @@ const jsonLd = [
         <h3>{C.addTitle}</h3>
         <dl class="kv">{C.add.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--signature adv" id="vorteile" aria-labelledby="adv-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">{C.advEyebrow}</p>
-        <h2 id="adv-title">{C.advTitle}</h2>
-      </div>
-      <ul class="adv__list" role="list">
-        {C.adv.map((a) => (
-          <li class="reveal"><span class="adv__n num">{a.n}</span><span class="adv__t">{a.t}</span><span class="adv__d">{a.d}</span></li>
-        ))}
-      </ul>
-      <p class="small adv__note">{C.advNote}</p>
     </div>
   </section>
 
@@ -275,12 +246,6 @@ const jsonLd = [
   .kv dt { font-weight: 600; font-size: var(--step--1); }
   .kv dd { margin: 0; color: var(--ink-2); font-size: var(--step--1); }
 
-  .adv__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-m); }
-  .adv__list li { display: grid; gap: 0.35rem; align-content: start; padding-top: var(--space-s); border-top: 1px solid var(--line-light); }
-  .adv__n { font-family: var(--font-display); font-size: var(--step-5); font-weight: 460; line-height: 0.9; letter-spacing: -0.03em; }
-  .adv__t { font-family: var(--font-display); font-size: var(--step-1); }
-  .adv__d { color: rgb(255 255 255 / 0.88); font-size: var(--step--1); }
-  .adv__note { margin-top: var(--space-m); color: rgb(255 255 255 / 0.86); }
 
   .steps__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-m); counter-reset: s; }
   .steps__list li { display: grid; gap: 0.5rem; align-content: start; padding-top: var(--space-s); border-top: 1px solid var(--ink); }
@@ -311,8 +276,7 @@ const jsonLd = [
     .pp__list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-s); }
     .inc__col, .add__col, .terms__head, .terms__list, .contact__text, .contact__lines { grid-column: 1 / -1; }
     .add__col, .terms__list, .contact__lines { margin-top: var(--space-l); }
-    .adv__list { grid-template-columns: 1fr; }
-    .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-l); }
+      .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-l); }
   }
   @media (max-width: 560px) {
     .steps__list { grid-template-columns: 1fr; }
