@@ -92,8 +92,8 @@ export function initEnquiry() {
 
   function mailText(data: Dict) {
     const L = de
-      ? ['Anfrage Untermoos', 'Anreise', 'Abreise', 'Nächte', 'Gäste', 'Erwachsene/Jugendliche ab 15', 'Kinder unter 15', 'Hunde', 'Anlass', 'Wünsche', 'Richtpreis (unverbindlich)', 'Name', 'E-Mail', 'Telefon', 'Nachricht']
-      : ['Enquiry Untermoos', 'Arrival', 'Departure', 'Nights', 'Guests', 'Adults/teens 15+', 'Children under 15', 'Dogs', 'Occasion', 'Requests', 'Indicative price (non-binding)', 'Name', 'Email', 'Phone', 'Message'];
+      ? ['Anfrage Untermoos', 'Anreise', 'Abreise', 'Nächte', 'Gäste', 'Erwachsene/Jugendliche ab 16', 'Kinder unter 16', 'Hunde', 'Anlass', 'Wünsche', 'Richtpreis (unverbindlich)', 'Name', 'E-Mail', 'Telefon', 'Nachricht']
+      : ['Enquiry Untermoos', 'Arrival', 'Departure', 'Nights', 'Guests', 'Adults/teens 16+', 'Children under 16', 'Dogs', 'Occasion', 'Requests', 'Indicative price (non-binding)', 'Name', 'Email', 'Phone', 'Message'];
     return [
       L[0], '',
       `${L[1]}: ${data.arrival ? dateFmt.format(parse(data.arrival)!) : '–'}`,

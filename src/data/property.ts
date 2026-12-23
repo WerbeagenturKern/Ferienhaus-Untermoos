@@ -28,10 +28,10 @@ export const PROPERTY = {
   checkIn: '16:00', // hosts 14 Oct 2026: from 16:00, earlier check-in possible by arrangement
   checkOut: 'bis 10:00',
   dogsMax: 2,
-  touristTaxPerPersonNight: 3.5, // TVB Alpbachtal, since 1 Dec 2023; children exempt until end of the year they turn 15
+  touristTaxPerPersonNight: 3.5, // TVB Alpbachtal, since 1 Dec 2023; guests from 16 years pay (hosts' instruction, 23 Dec 2026)
   touristTaxNote: {
-    de: 'Ortstaxe € 3,50 pro Person ab 15 Jahren und Nacht (TVB Alpbachtal)',
-    en: 'Local tourist tax €3.50 per person aged 15+ per night (TVB Alpbachtal)',
+    de: 'Ortstaxe € 3,50 pro Person ab 16 Jahren und Nacht (TVB Alpbachtal)',
+    en: 'Local tourist tax €3.50 per person aged 16+ per night (TVB Alpbachtal)',
   },
   host: {
     // From the current Impressum – confirm before go-live.
