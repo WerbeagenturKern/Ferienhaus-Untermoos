@@ -4,9 +4,9 @@ import type { Lang } from './routes';
 export const UI = {
   de: {
     skip: 'Zum Inhalt springen',
-    nav: { house: 'Das Haus', gallery: 'Bilder', region: 'Region', occasions: 'Anlässe', rates: 'Preise & Anfrage' },
-    enquire: 'Anfragen',
-    enquireLong: 'Verfügbarkeit anfragen',
+    nav: { house: 'Das Haus', gallery: 'Bilder', region: 'Region', occasions: 'Anlässe', rates: 'Preise & Buchung' },
+    enquire: 'Jetzt buchen',
+    enquireLong: 'Jetzt buchen',
     menu: 'Menü',
     brandTag: 'Bauernhaus · Alpbachtal',
     close: 'Schließen',
@@ -28,9 +28,9 @@ export const UI = {
   },
   en: {
     skip: 'Skip to content',
-    nav: { house: 'The house', gallery: 'Photos', region: 'Region', occasions: 'Occasions', rates: 'Rates & enquiry' },
-    enquire: 'Enquire',
-    enquireLong: 'Check availability',
+    nav: { house: 'The house', gallery: 'Photos', region: 'Region', occasions: 'Occasions', rates: 'Rates & booking' },
+    enquire: 'Book now',
+    enquireLong: 'Book now',
     menu: 'Menu',
     brandTag: 'Farmhouse · Alpbachtal',
     close: 'Close',

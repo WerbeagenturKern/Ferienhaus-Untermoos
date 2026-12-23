@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import SeasonTable from '../components/SeasonTable.astro';
 import Enquiry from '../components/Enquiry.astro';
 import Availability from '../components/Availability.astro';
+import Booking from '../components/Booking.astro';
 import Faq from '../components/Faq.astro';
 import SectionNav from '../components/SectionNav.astro';
 import { ROUTES, type Lang } from '../i18n/routes';
@@ -23,16 +24,16 @@ const order = ['low', 'shoulder', 'summer', 'winter', 'peak'] as const;
 const host = PROPERTY.host;
 
 const C = de ? {
-  title: 'Preise & Anfrage – Bauernhaus für 10 Gäste im Alpbachtal | Untermoos',
+  title: 'Preise & Buchung – Bauernhaus für 10 Gäste im Alpbachtal | Untermoos',
   description: `Das ganze Bauernhaus für bis zu 10 Gäste ab ${eur(FROM_PRICE)} pro Nacht – Endreinigung, Bettwäsche, Energie, Brennholz und Alpbachtal Card inklusive. Saisonpreise, Konditionen und Richtpreis sofort.`,
-  eyebrow: 'Preise & Anfrage', heroTitle: 'Das ganze Haus. Ein klarer Preis.',
+  eyebrow: 'Preise & Buchung', heroTitle: 'Das ganze Haus. Ein klarer Preis.',
   leadWinter: `Ab ${eur(FROM_PRICE)} pro Nacht für bis zu zehn Gäste. Endreinigung, Bettwäsche, Energie, Brennholz für den Kachelofen und die Alpbachtal Card sind inklusive.`,
   leadSummer: `Ab ${eur(FROM_PRICE)} pro Nacht für bis zu zehn Gäste. Endreinigung, Bettwäsche, Energie und die Alpbachtal Card mit vier Bergbahnen sind inklusive.`,
   meta: [
     { value: eur(FROM_PRICE), label: 'pro Nacht ab' }, { value: pp(FROM_PRICE), label: 'p. P. & Nacht ab' },
     { value: '10', label: 'Gäste' }, { value: '24 h', label: 'Antwortzeit' },
   ],
-  cta: 'Richtpreis berechnen',
+  cta: 'Jetzt buchen',
   ratesEyebrow: 'Saisonpreise 2026/27', ratesTitle: 'Preis je Nacht für das ganze Haus.',
   ratesText: 'Ein Preis für das Haus, egal ob vier oder zehn Gäste kommen. Die Preise gelten für Aufenthalte bis Dezember 2027.',
   ppTitle: 'Pro Person und Nacht bei zehn Gästen',
@@ -61,11 +62,11 @@ const C = de ? {
     { n: '0 %', t: 'Plattformgebühr', d: 'direkt bei den Gastgebern' },
   ],
   advNote: 'Vorteile sind nicht kombinierbar, es gilt der höhere.',
-  stepsEyebrow: 'So buchen Sie', stepsTitle: 'Vier Schritte, persönlich begleitet.',
+  stepsEyebrow: 'So buchen Sie', stepsTitle: 'Vier Schritte bis zur Anreise.',
   steps: [
-    { t: 'Anfrage senden', d: 'Wunschtermin, Gruppe und Anlass – in zwei Minuten erledigt.' },
-    { t: 'Persönliches Angebot', d: 'Innerhalb von 24 Stunden, mit Verfügbarkeit und Endpreis.' },
-    { t: 'Anzahlung 30 %', d: 'Per Überweisung – damit ist Ihre Buchung fix.' },
+    { t: 'Freie Tage finden', d: 'Der Belegungskalender zeigt live, wann das Haus frei ist.' },
+    { t: 'Online buchen', d: 'Termin und Gäste wählen, Daten eingeben – Ihre Buchung ist sofort reserviert.' },
+    { t: 'Anzahlung 30 %', d: 'Sie erhalten eine Rechnung über die Anzahlung per Überweisung.' },
     { t: 'Restzahlung & Anreise', d: 'Rest 30 Tage vor Anreise. Wir empfangen Sie persönlich.' },
   ],
   termsEyebrow: 'Konditionen', termsTitle: 'Klar geregelt.',
@@ -80,16 +81,16 @@ const C = de ? {
   contactEyebrow: 'Lieber persönlich?', contactTitle: 'Rufen Sie uns an.',
   contactText: 'Für Fragen zum Haus, zu Terminen oder besonderen Wünschen sind wir gerne direkt für Sie da.',
 } : {
-  title: 'Rates & enquiry – farmhouse for 10 guests in the Alpbachtal | Untermoos',
+  title: 'Rates & booking – farmhouse for 10 guests in the Alpbachtal | Untermoos',
   description: `The whole farmhouse for up to 10 guests from ${eur(FROM_PRICE)} per night – final cleaning, linen, energy, firewood and the Alpbachtal Card included. Seasonal rates, terms and an instant indicative price.`,
-  eyebrow: 'Rates & enquiry', heroTitle: 'The whole house. One clear price.',
+  eyebrow: 'Rates & booking', heroTitle: 'The whole house. One clear price.',
   leadWinter: `From ${eur(FROM_PRICE)} per night for up to ten guests. Final cleaning, linen, energy, firewood for the tiled stove and the Alpbachtal Card are included.`,
   leadSummer: `From ${eur(FROM_PRICE)} per night for up to ten guests. Final cleaning, linen, energy and the Alpbachtal Card with four mountain lifts are included.`,
   meta: [
     { value: eur(FROM_PRICE), label: 'per night from' }, { value: pp(FROM_PRICE), label: 'per person from' },
     { value: '10', label: 'guests' }, { value: '24 h', label: 'reply time' },
   ],
-  cta: 'Calculate your price',
+  cta: 'Book now',
   ratesEyebrow: 'Seasonal rates 2026/27', ratesTitle: 'Price per night for the whole house.',
   ratesText: 'One price for the house, whether four or ten guests come. Rates apply to stays until December 2027.',
   ppTitle: 'Per person per night with ten guests',
@@ -118,11 +119,11 @@ const C = de ? {
     { n: '0 %', t: 'Platform fee', d: 'direct with your hosts' },
   ],
   advNote: 'Benefits cannot be combined; the higher one applies.',
-  stepsEyebrow: 'How to book', stepsTitle: 'Four steps, personally handled.',
+  stepsEyebrow: 'How to book', stepsTitle: 'Four steps to your arrival.',
   steps: [
-    { t: 'Send an enquiry', d: 'Dates, group and occasion – done in two minutes.' },
-    { t: 'Personal offer', d: 'Within 24 hours, with availability and the final price.' },
-    { t: '30 % deposit', d: 'By bank transfer – your booking is then confirmed.' },
+    { t: 'Find free dates', d: 'The availability calendar shows live when the house is free.' },
+    { t: 'Book online', d: 'Choose dates and guests, enter your details – your booking is reserved straight away.' },
+    { t: '30 % deposit', d: 'You receive an invoice for the deposit, payable by bank transfer.' },
     { t: 'Balance & arrival', d: 'Balance 30 days before arrival. We welcome you in person.' },
   ],
   termsEyebrow: 'Terms', termsTitle: 'Clearly set out.',
@@ -149,8 +150,8 @@ const jsonLd = [
   </Hero>
 
   <SectionNav label={de ? 'Abschnitte' : 'Sections'} items={de
-    ? [{ id: 'preise', label: 'Preise' }, { id: 'inklusive', label: 'Inklusive' }, { id: 'vorteile', label: 'Vorteile' }, { id: 'buchen', label: 'So buchen' }, { id: 'konditionen', label: 'Konditionen' }, { id: 'anfrage', label: 'Anfrage' }, { id: 'faq', label: 'FAQ' }]
-    : [{ id: 'preise', label: 'Rates' }, { id: 'inklusive', label: 'Included' }, { id: 'vorteile', label: 'Benefits' }, { id: 'buchen', label: 'How to book' }, { id: 'konditionen', label: 'Terms' }, { id: 'anfrage', label: 'Enquiry' }, { id: 'faq', label: 'FAQ' }]} />
+    ? [{ id: 'preise', label: 'Preise' }, { id: 'inklusive', label: 'Inklusive' }, { id: 'vorteile', label: 'Vorteile' }, { id: 'buchen', label: 'So buchen' }, { id: 'konditionen', label: 'Konditionen' }, { id: 'belegung', label: 'Belegung' }, { id: 'anfrage', label: 'Buchen' }, { id: 'fragen', label: 'Fragen' }, { id: 'faq', label: 'FAQ' }]
+    : [{ id: 'preise', label: 'Rates' }, { id: 'inklusive', label: 'Included' }, { id: 'vorteile', label: 'Benefits' }, { id: 'buchen', label: 'How to book' }, { id: 'konditionen', label: 'Terms' }, { id: 'belegung', label: 'Availability' }, { id: 'anfrage', label: 'Book' }, { id: 'fragen', label: 'Questions' }, { id: 'faq', label: 'FAQ' }]} />
 
   <section class="section rates" id="preise" aria-labelledby="rates-title">
     <div class="wrap grid">
@@ -230,6 +231,8 @@ const jsonLd = [
   </section>
 
   <Availability lang={lang} />
+
+  <Booking lang={lang} />
 
   <section class="section enquiry-section">
     <div class="wrap"><Enquiry lang={lang} /></div>

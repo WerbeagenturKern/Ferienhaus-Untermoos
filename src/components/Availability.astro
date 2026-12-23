@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const de = lang === 'de';
 const T = de ? {
   eyebrow: 'Belegung', title: 'Frei oder belegt?',
-  text: 'Der Kalender kommt direkt aus unserem Buchungssystem. Tippen Sie auf einen freien Tag für die Anreise und auf einen zweiten für die Abreise – das Anfrageformular wird dann ausgefüllt.',
+  text: 'Der Kalender kommt direkt aus unserem Buchungssystem. Tippen Sie auf einen freien Tag für die Anreise und auf einen zweiten für die Abreise – und buchen Sie diese Tage dann gleich darunter online.',
   free: 'frei', booked: 'belegt', pick: 'Ihre Auswahl',
   loading: 'Belegung wird geladen …',
   error: 'Die Belegung lässt sich gerade nicht laden. Fragen Sie einfach an – wir antworten innerhalb von 24 Stunden.',
@@ -15,7 +15,7 @@ const T = de ? {
   chooseDep: 'Jetzt den Abreisetag wählen.',
   blocked: 'In diesem Zeitraum ist das Haus nicht durchgehend frei. Bitte einen anderen Zeitraum wählen.',
   nights: (n: number) => (n === 1 ? '1 Nacht' : `${n} Nächte`),
-  toForm: 'Weiter zur Anfrage',
+  toForm: 'Diese Tage jetzt buchen',
   reset: 'Auswahl löschen',
   weekdays: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
   locale: 'de-AT',
@@ -23,7 +23,7 @@ const T = de ? {
   snapshot: 'Vorschau: Belegung mit Stand {d}. Auf der Website wird sie live aus dem Buchungssystem geladen.',
 } : {
   eyebrow: 'Availability', title: 'Free or booked?',
-  text: 'This calendar comes straight from our booking system. Tap a free day for arrival and a second one for departure – the enquiry form is then filled in for you.',
+  text: 'This calendar comes straight from our booking system. Tap a free day for arrival and a second one for departure – then book those dates online right below.',
   free: 'free', booked: 'booked', pick: 'Your dates',
   loading: 'Loading availability …',
   error: 'Availability cannot be loaded right now. Just send us an enquiry – we reply within 24 hours.',
@@ -31,7 +31,7 @@ const T = de ? {
   chooseDep: 'Now choose your departure day.',
   blocked: 'The house is not free for the whole period. Please choose other dates.',
   nights: (n: number) => (n === 1 ? '1 night' : `${n} nights`),
-  toForm: 'Continue to enquiry',
+  toForm: 'Book these dates now',
   reset: 'Clear dates',
   weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
   locale: 'en-GB',
