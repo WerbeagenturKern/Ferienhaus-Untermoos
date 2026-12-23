@@ -78,8 +78,8 @@ export const ROOMS = [
   },
   {
     key: 'bedroom-4', floor: 'og', beds: 2,
-    de: { title: 'Doppelzimmer im Obergeschoss', text: 'Doppelbett und Sitzecke zwischen alten Blockwänden, darüber eine Altholzdecke – abends mit indirektem Licht.' },
-    en: { title: 'First-floor double room', text: 'A double bed and a seating corner between old log walls beneath an old timber ceiling, with soft indirect light in the evening.' },
+    de: { title: 'Doppelzimmer im Obergeschoss', text: 'Doppelbett, ausziehbare Couch und Sitzecke zwischen alten Blockwänden, darüber eine Altholzdecke – abends mit indirektem Licht. Mit der Couch ist Platz für drei Erwachsene oder Eltern mit zwei Kindern.' },
+    en: { title: 'First-floor double room', text: 'A double bed, a pull-out couch and a seating corner between old log walls beneath an old timber ceiling, with soft indirect light in the evening. With the couch it sleeps three adults, or parents with two children.' },
   },
   {
     key: 'balcony', floor: 'og', beds: 0,
