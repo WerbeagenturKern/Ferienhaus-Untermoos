@@ -35,7 +35,7 @@ for (const s of GALLERY) {
   const mosaic = items.length >= 3 && side.length === 2;
   const ordered = mosaic ? [lead, ...side, ...rest.filter((it) => !side.includes(it))] : items;
   ordered.forEach((it) => (it.i = n++));
-  sections.push({ id: s.id, title, mosaic, items: ordered });
+  sections.push({ id: s.id, title, suffix: s.suffix?.[lang], note: s.note?.[lang], mosaic, items: ordered });
 }
 const total = n;
 
@@ -83,9 +83,10 @@ const fitLead = (w: number) => fit(w, [...widths, 1920]);
     <section class="gal-sec" id={s.id} aria-labelledby={`h-${s.id}`}>
       <div class="wrap">
         <header class="gal-sec__head">
-          <h2 id={`h-${s.id}`}>{s.title}</h2>
+          <h2 id={`h-${s.id}`}>{s.title}{s.suffix && <span class="gal-sec__suffix"> ({s.suffix})</span>}</h2>
           <span class="gal-sec__count num">{C.photos(s.items.length)}</span>
         </header>
+        {s.note && <p class="gal-sec__note muted measure">{s.note}</p>}
         {s.mosaic && (
           <div class="gal-mosaic">
             {s.items.slice(0, 3).map((it, k) => (
@@ -211,6 +212,8 @@ const fitLead = (w: number) => fit(w, [...widths, 1920]);
   .gal-sec:last-of-type { padding-bottom: var(--space-2xl); }
   .gal-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: var(--space-s); border-top: 1px solid var(--ink); margin-bottom: var(--space-s); }
   .gal-sec__head h2 { font-size: var(--step-2); }
+  .gal-sec__suffix { font-family: var(--font-text); font-size: 0.55em; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .gal-sec__note { margin: calc(var(--space-xs) * -0.5) 0 var(--space-s); }
   .gal-sec__count { font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 
   .gal-item { position: relative; display: block; overflow: hidden; background: var(--rose-2); cursor: zoom-in; }
