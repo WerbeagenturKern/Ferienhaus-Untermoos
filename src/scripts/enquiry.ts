@@ -141,10 +141,11 @@ export function initEnquiry() {
         if (T.formKey) {
           // Web3Forms: emails the enquiry to the hosts; the guest's address is set as reply-to.
           const subject = `${de ? 'Anfrage' : 'Enquiry'} Untermoos ${data.arrival || ''}–${data.departure || ''} · ${data.name}`;
-          const res = await fetch(T.formUrl, {
-            method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, signal: ctrl.signal,
-            body: JSON.stringify({ access_key: T.formKey, subject, from_name: 'Website Untermoos', name: data.name, email: data.email, replyto: data.email, message: mailText(data) }),
-          });
+          // FormData = a "simple" request without CORS preflight; Web3Forms only accepts calls from visitors' browsers.
+          const body = new FormData();
+          const fields: Dict = { access_key: T.formKey, subject, from_name: 'Website Untermoos', name: data.name, email: data.email, replyto: data.email, message: mailText(data) };
+          for (const [k, v] of Object.entries(fields)) body.append(k, String(v ?? ''));
+          const res = await fetch(T.formUrl, { method: 'POST', headers: { accept: 'application/json' }, body, signal: ctrl.signal });
           const j = await res.json().catch(() => ({}));
           ok = res.ok && j.success !== false;
         } else {
