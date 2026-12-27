@@ -5,7 +5,7 @@ import { ROUTES, type Lang } from '../i18n/routes';
 const SITE = 'https://www.ferienhaus-untermoos.at';
 
 /** Schema.org VacationRental with one Accommodation (whole house). Facts only – no ratings. */
-export function rentalJsonLd(lang: Lang, description: string) {
+export function rentalJsonLd(lang: Lang, description: string, images: string[] = []) {
   const p = PROPERTY;
   return {
     '@context': 'https://schema.org',
@@ -25,7 +25,11 @@ export function rentalJsonLd(lang: Lang, description: string) {
       addressRegion: p.address.region,
       addressCountry: p.address.country,
     },
+    image: images.map((src) => (src.startsWith('http') ? src : SITE + src)),
+    latitude: p.geo.lat,
+    longitude: p.geo.lng,
     geo: { '@type': 'GeoCoordinates', latitude: p.geo.lat, longitude: p.geo.lng, elevation: p.elevationM },
+    knowsLanguage: ['de', 'en'],
     telephone: p.host.phone,
     email: p.host.email,
     checkinTime: '16:00',
@@ -40,7 +44,7 @@ export function rentalJsonLd(lang: Lang, description: string) {
       numberOfBathroomsTotal: p.bathrooms,
       numberOfRooms: p.bedrooms,
       bed: { '@type': 'BedDetails', numberOfBeds: p.beds },
-      occupancy: { '@type': 'QuantitativeValue', maxValue: p.maxGuests },
+      occupancy: { '@type': 'QuantitativeValue', value: p.maxGuests, maxValue: p.maxGuests },
       floorSize: { '@type': 'QuantitativeValue', value: p.areaM2, unitCode: 'MTK' },
       amenityFeature: AMENITIES[lang].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
       petsAllowed: true,
