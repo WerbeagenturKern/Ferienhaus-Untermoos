@@ -16,6 +16,7 @@ import { getPhoto, type Slot } from '../data/photos';
 import { FROM_PRICE } from '../data/rates';
 import { FAQ } from '../data/faq';
 import { rentalJsonLd, faqJsonLd } from '../data/jsonld';
+import { getImage } from 'astro:assets';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -152,7 +153,13 @@ const C = de ? {
   priceLink: 'Rates & availability',
 };
 
-const jsonLd = [rentalJsonLd(lang, C.description), faqJsonLd(FAQ[lang])];
+// Google's vacation-rental rich result needs at least 8 photos (absolute URLs, JPEG at a stable size).
+const LD_SLOTS: Slot[] = ['hero-summer', 'hero-winter', 'stube', 'kitchen-2', 'bedroom-2d', 'bedroom-4c', 'bedroom-1', 'bedroom-3', 'bath', 'bath-og', 'garden', 'table'];
+const ldImages = (await Promise.all(LD_SLOTS.map(async (s) => {
+  const src = getPhoto(s);
+  return src ? (await getImage({ src, width: 1600, format: 'jpg' })).src : null;
+}))).filter((u): u is string => Boolean(u));
+const jsonLd = [rentalJsonLd(lang, C.description, ldImages), faqJsonLd(FAQ[lang])];
 const sectionTitle = (id: string) => {
   const sec = GALLERY.find((g) => g.id === id)!;
   const room = sec.room ? ROOMS.find((r) => r.key === sec.room) : undefined;
